@@ -14,7 +14,7 @@ obody = {sid: sec(orig, sid) for sid in osecs}
 # ---------- CSS: la de la vista previa, con lo de la presentación ----------
 css = cas[cas.index('<style>') + 7:cas.index('</style>')]
 for o, n in [
-    ('--sheet:url(data:image/png;base64,__WALK__)', '--sheet:url(hero.png)'),
+    ('--sheet:url(data:image/png;base64,__WALK__)', '--sheet:url(img/hero.png)'),
     ('--fh:"Press Start 2P","Courier New",monospace;', '--fh:"Press Start 2P","Courier New",monospace;--fc:"VT323","Courier New",monospace;'),
     ('.aha{position:absolute;left:112px;right:112px;bottom:64px;', '#loop .aha{position:absolute;left:112px;right:112px;bottom:64px;'),
     ('.note{font-size:20px;color:var(--dim);margin-top:18px}', '#loop .note{font-size:20px;color:var(--dim);margin-top:18px;padding:0}'),

@@ -127,8 +127,8 @@ table.inv td{padding:9px 12px;vertical-align:middle}
 .arena{position:relative;height:480px;margin-top:6px}
 .arena .floor{top:432px}
 .boss{--k:3;--r:0;--c:0;position:absolute;left:0;top:0;width:calc(128px*var(--k));height:calc(120px*var(--k));z-index:3;pointer-events:none}
-.boss i{position:absolute;inset:0;background:url(boss.png) no-repeat;background-size:calc(512px*var(--k)) calc(840px*var(--k));background-position:calc(var(--c)*-128px*var(--k)) calc(var(--r)*-120px*var(--k));image-rendering:pixelated}
-.rock{--c:0;position:absolute;width:120px;height:120px;background:url(boss.png) no-repeat;background-size:1536px 2520px;background-position:calc(var(--c)*-384px) -2160px;image-rendering:pixelated;z-index:4;pointer-events:none}
+.boss i{position:absolute;inset:0;background:url(img/boss.png) no-repeat;background-size:calc(512px*var(--k)) calc(840px*var(--k));background-position:calc(var(--c)*-128px*var(--k)) calc(var(--r)*-120px*var(--k));image-rendering:pixelated}
+.rock{--c:0;position:absolute;width:120px;height:120px;background:url(img/boss.png) no-repeat;background-size:1536px 2520px;background-position:calc(var(--c)*-384px) -2160px;image-rendering:pixelated;z-index:4;pointer-events:none}
 .bhp{position:absolute;right:40px;top:0;display:flex;gap:16px;align-items:center;font:16px var(--fh);color:var(--blood);z-index:2}
 .hpbar{display:flex;gap:6px}
 .hpbar i{width:44px;height:20px;background:var(--blood);box-shadow:inset 0 4px 0 #ff9aa8,inset 0 -4px 0 #6b1d2b}
@@ -147,7 +147,7 @@ table.inv td{padding:9px 12px;vertical-align:middle}
 .opt:disabled{cursor:default}
 
 /* ataque con guitarra: cuadros de 96x70, la gorra en el mismo lugar que en los cuadros normales */
-.spr.gtr{right:auto;width:calc(96px*var(--k));background-image:url(guitar.png);background-size:calc(768px*var(--k)) calc(70px*var(--k));background-position:calc(var(--c)*-96px*var(--k)) 0}
+.spr.gtr{right:auto;width:calc(96px*var(--k));background-image:url(img/guitar.png);background-size:calc(768px*var(--k)) calc(70px*var(--k));background-position:calc(var(--c)*-96px*var(--k)) 0}
 .bolt{position:absolute;left:0;top:0;width:96px;height:56px;z-index:5;pointer-events:none}
 /* ataques v2 del Centinela: cuerpo debajo del personaje, efectos encima; reflejado con el jefe a la izquierda */
 .catk{position:absolute;display:none;width:calc(512px*3.75);height:calc(288px*3.75);pointer-events:none;z-index:2}
@@ -210,7 +210,7 @@ section.in{z-index:0}
 .nfx .ic{width:42px;height:54px}
 /* subjefes de sala */
 .mini{--k:2;--b:0;--c:0;position:absolute;right:150px;bottom:28px;width:calc(120px*var(--k));height:calc(96px*var(--k));z-index:3;pointer-events:none;translate:480px 0}
-.mini>i{position:absolute;inset:0;background:url(minis.png) no-repeat;background-size:calc(480px*var(--k)) calc(768px*var(--k));background-position:calc(var(--c)*-120px*var(--k)) calc(var(--b)*-96px*var(--k));image-rendering:pixelated}
+.mini>i{position:absolute;inset:0;background:url(img/minis.png) no-repeat;background-size:calc(480px*var(--k)) calc(768px*var(--k));background-position:calc(var(--c)*-120px*var(--k)) calc(var(--b)*-96px*var(--k));image-rendering:pixelated}
 .mhp{position:absolute;left:0;right:0;top:-34px;display:flex;gap:10px;align-items:center;justify-content:center;font:12px var(--fh);color:var(--blood)}
 .mhp .hpbar i{width:24px;height:12px}
 .bolt.sm{width:96px;height:56px}
@@ -232,9 +232,9 @@ section.in{z-index:0}
 @keyframes mbob{50%{translate:0 -4px}}
 /* salas: cada una con su fondo pixel-art (480x270 a 4x); columnas, ventana y piso ya vienen pintados */
 .decor:not(.th-hall){background-position:0 0;background-size:1920px 1080px;background-repeat:no-repeat;image-rendering:pixelated}
-.th-forge{background-image:url(bg-forge.png)}.th-pipes{background-image:url(bg-pipes.png)}.th-lib{background-image:url(bg-lib.png)}
-.th-vault{background-image:url(bg-vault.png)}.th-hive{background-image:url(bg-hive.png)}.th-clock{background-image:url(bg-clock.png)}
-.th-flood{background-image:url(bg-flood.png)}.th-map{background-image:url(bg-map.png)}.th-exit{background-image:url(bg-exit.png)}.th-lair{background-image:url(bg-lair.png)}
+.th-forge{background-image:url(img/bg-forge.png)}.th-pipes{background-image:url(img/bg-pipes.png)}.th-lib{background-image:url(img/bg-lib.png)}
+.th-vault{background-image:url(img/bg-vault.png)}.th-hive{background-image:url(img/bg-hive.png)}.th-clock{background-image:url(img/bg-clock.png)}
+.th-flood{background-image:url(img/bg-flood.png)}.th-map{background-image:url(img/bg-map.png)}.th-exit{background-image:url(img/bg-exit.png)}.th-lair{background-image:url(img/bg-lair.png)}
 .decor:not(.th-hall) :is(.pillar,.win,.beam,.web,.tint,.ground2){display:none}
 section:has(>.decor:not(.th-hall))>.ledge{display:none}
 .th-pipes .ember{background:#9ff4ff;box-shadow:0 0 8px #5fe8ff}
@@ -296,22 +296,22 @@ section[data-mini] .note{margin-right:300px}
 /* puertas: un diseño por sala (doors.png, 36x56 a 4x), apoyadas en el piso del pasillo */
 .doors{top:72px;grid-template-columns:repeat(9,minmax(0,1fr))}
 .arch{width:144px;height:224px;padding:0;background:none;clip-path:none;box-shadow:none}
-.door,.door.f1,.door.f2,.door.seen{--d:0;height:100%;clip-path:none;background:url(doors.png) 0 calc(var(--d)*-224px)/576px 2016px no-repeat;image-rendering:pixelated;display:grid;place-items:start center;padding-top:2px;box-sizing:border-box;font:14px var(--fh);color:#ffe08a;text-shadow:2px 2px 0 #000}
+.door,.door.f1,.door.f2,.door.seen{--d:0;height:100%;clip-path:none;background:url(img/doors.png) 0 calc(var(--d)*-224px)/576px 2016px no-repeat;image-rendering:pixelated;display:grid;place-items:start center;padding-top:2px;box-sizing:border-box;font:14px var(--fh);color:#ffe08a;text-shadow:2px 2px 0 #000}
 .door.f1{background-position:-144px calc(var(--d)*-224px)}
 .door.f2{background-position:-288px calc(var(--d)*-224px)}
 .door.seen{background-position:-432px calc(var(--d)*-224px);color:var(--dim)}
 .sign{font-size:20px}
 .mfx.thread{width:128px;height:48px;filter:drop-shadow(0 0 10px #c070ff)}
-.th-nexo{background-image:url(bg-nexo.png)}
+.th-nexo{background-image:url(img/bg-nexo.png)}
 /* la barra de vida del subjefe va en el piso, debajo de él: no tapa el texto */
 .mhp{top:auto;bottom:-24px}
 /* Konrad (konrad.png: 6 poses de 120x84 a 2x), su globo de diálogo y el portal */
 .reveal .slides>section[data-npc]{padding-bottom:240px}
 section[data-npc] .note{margin-right:300px}
 .npc{--c:0;position:absolute;right:150px;bottom:28px;width:240px;height:168px;z-index:3;pointer-events:none}
-.npc>i{position:absolute;inset:0;background:url(konrad.png) no-repeat;background-size:2880px 168px;background-position:calc(var(--c)*-240px) 0;image-rendering:pixelated}
+.npc>i{position:absolute;inset:0;background:url(img/konrad.png) no-repeat;background-size:2880px 168px;background-position:calc(var(--c)*-240px) 0;image-rendering:pixelated}
 .reveal .bub{position:absolute;right:400px;bottom:44px;width:460px;margin:0;padding:14px 20px;font:600 22px/1.3 var(--fb);color:var(--lt);opacity:0;z-index:4}
-.portal{position:absolute;left:790px;bottom:28px;width:192px;height:192px;background:url(portal.png) 0 0/1920px 1536px no-repeat;opacity:0;z-index:2}
+.portal{position:absolute;left:790px;bottom:28px;width:192px;height:192px;background:url(img/portal.png) 0 0/1920px 1536px no-repeat;opacity:0;z-index:2}
 @media (prefers-reduced-motion:no-preference){.portal{animation:pfx .5s steps(10) infinite,pfy 4s steps(8) infinite}}
 @keyframes pfx{to{background-position-x:-1920px}}
 @keyframes pfy{to{background-position-y:-1536px}}
@@ -432,7 +432,7 @@ th{font:700 20px/1.3 var(--fb);letter-spacing:.5px}
 #vchip .vc{font:500 17px "Pixelify Sans",sans-serif;color:var(--ca,var(--flame))}
 #vchip .vn{font:15px var(--fh);margin-right:8px;text-shadow:0 2px 0 #07060c}
 .opt[data-v]::after{content:attr(data-v);display:inline-block;min-width:1.8em;margin-left:12px;padding:2px 6px;background:#ffd166;color:#16121f;font:.7em/1.2 "Press Start 2P",monospace;text-align:center;vertical-align:middle}
-#vpop .kface{display:none;width:180px;height:126px;margin-top:27px;background:url(konrad.png) no-repeat;background-size:2160px 126px;background-position:-360px 0;image-rendering:pixelated}
+#vpop .kface{display:none;width:180px;height:126px;margin-top:27px;background:url(img/konrad.png) no-repeat;background-size:2160px 126px;background-position:-360px 0;image-rendering:pixelated}
 #vpop.k .face{display:none}
 #vpop.k .kface{display:block}
 /* cada sala, su diseño */
@@ -500,11 +500,11 @@ th{font:700 20px/1.3 var(--fb);letter-spacing:.5px}
 ol.lista{background:rgb(10 8 18/.84);padding:22px 30px 22px 64px;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #2a2640}
 /* cierre: la bandeja de tacos (Bandeja-tacos.zip: 60 cuadros de 192x160 a 20 fps, a 3x); entra (0-17) y queda en reposo (18-59) */
 /* riff de la salida: celdas de 77x77 con el pie en la misma línea que el personaje */
-.spr.riff{inset:auto;left:calc(-5px*var(--k));top:calc(-3px*var(--k));width:calc(77px*var(--k));height:calc(77px*var(--k));background-image:url(riff.png);background-size:calc(616px*var(--k)) calc(77px*var(--k));background-position:calc(var(--c)*-77px*var(--k)) 0}
+.spr.riff{inset:auto;left:calc(-5px*var(--k));top:calc(-3px*var(--k));width:calc(77px*var(--k));height:calc(77px*var(--k));background-image:url(img/riff.png);background-size:calc(616px*var(--k)) calc(77px*var(--k));background-position:calc(var(--c)*-77px*var(--k)) 0}
 /* franja naranja: la pregunta de la sala arriba de la respuesta */
 .aht{display:flex;flex-direction:column;gap:6px;min-width:0}
 .ahq{font:600 24px/1.3 var(--fb);color:var(--gold)}
-.bandeja{width:576px;height:480px;margin:4px auto 0;background:url(tacos.png) 0 0/34560px 480px no-repeat;image-rendering:pixelated}
+.bandeja{width:576px;height:480px;margin:4px auto 0;background:url(img/tacos.png) 0 0/34560px 480px no-repeat;image-rendering:pixelated}
 @media (prefers-reduced-motion:no-preference){.bandeja.go{animation:tin .9s steps(18) both,tidle 2.1s steps(42) .9s infinite}}
 @media (prefers-reduced-motion:reduce){.bandeja{background-position:-17280px 0}}
 @keyframes tin{from{background-position:0 0}to{background-position:-10368px 0}}

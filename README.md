@@ -7,7 +7,7 @@ Centinela respondiendo las preguntas de la sesión.
 
 ## Cómo verla
 
-Abre `index.html` en el navegador (Chrome o Edge) con la carpeta `musica/` al lado.
+Abre `index.html` en el navegador (Chrome o Edge) con las carpetas `img/` y `musica/` al lado.
 
 - Flechas: avanzar y retroceder. Algunas pantallas esperan la flecha para el ataque del jefe.
 - `1`, `2`, `3`: responder en los minijuegos y contra el Centinela (las votaciones por QR de la sesión en vivo no están en esta copia).
