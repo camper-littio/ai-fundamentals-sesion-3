@@ -1,0 +1,511 @@
+
+/* ===== contenido de las salas: las clases de la versión clásica, en piedra y oro ===== */
+section.in:not(.hallway){padding-top:30px}
+.reveal .title{font:66px/1.02 var(--fg);color:var(--lt);margin-top:14px;text-shadow:0 6px 0 #0a0812;text-wrap:balance;max-width:1696px}
+.body{font-size:28px;color:var(--lt)}
+.strong{font-size:28px;font-weight:600;color:var(--lt)}
+.label{font-size:24px;font-weight:600;color:var(--gold)}
+.small{font-size:22px;color:var(--dim)}
+.note{font-size:19px;line-height:1.3;color:var(--dim);margin-top:auto;padding-top:14px}
+.card h3,.caso h3{font:40px/1.05 var(--fg);color:var(--gold)}
+code{font-family:var(--fc);font-size:1.1em;background:#0f0d18;color:var(--wax);padding:0 10px;box-shadow:inset 0 0 0 2px var(--mid);white-space:nowrap}
+.reveal a{color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+/* paneles de piedra: mismo marco tallado que .box */
+.card,.def,.strip,.aha,.caso,pre.code,table,.ev .ex{position:relative;background:var(--panel);color:var(--lt);border:4px solid #07060c;box-shadow:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),inset 0 0 0 8px var(--mid);clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+.card.lit,.caso.lit{box-shadow:inset 4px 4px 0 #f0c060,inset -4px -4px 0 #7a4a14,inset 0 0 0 8px #b07a26;background:radial-gradient(ellipse 90% 70% at 50% 20%,rgb(255 150 60/.22),var(--panel) 75%)}
+.card.d{background:#0d0b15}
+.card.d h3{color:var(--flame)}
+.card{padding:30px 32px;display:flex;flex-direction:column;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
+.split{display:grid;grid-template-columns:1fr 520px;gap:56px;margin-top:36px;align-items:start}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.six .card{padding:22px 26px;gap:8px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.qa .card{padding:24px;gap:10px}
+.qa .strong{font-size:24px}
+.qa .small{font-size:21px}
+.qa4{grid-template-columns:repeat(4,1fr)}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:20px;align-items:center}
+.strip{margin-top:30px;padding:20px 34px;display:flex;gap:22px;align-items:center}
+.strip .strong{color:var(--wax)}
+.strip .cn{flex:none;width:28px;height:40px}
+.strip .cn .ic{width:28px;height:40px}
+.aha{margin-top:26px;padding:18px 30px;display:flex;gap:22px;align-items:center;box-shadow:inset 4px 4px 0 #f0c060,inset -4px -4px 0 #7a4a14,inset 0 0 0 8px #b07a26}
+.aha p{font-size:27px;font-weight:600;color:var(--lt)}
+.def{margin-top:26px;padding:16px 28px}
+.def p{font-size:27px;color:var(--lt)}
+.def b{color:var(--gold)}
+.badge{flex:none;width:48px;height:48px;display:grid;place-items:center;font:18px var(--fh);background:#2a1d10;color:var(--flame);box-shadow:inset 0 0 0 3px var(--gold)}
+.pill{align-self:flex-start;font-size:21px;font-weight:600;padding:3px 14px;background:#2b2740;color:var(--dim);box-shadow:inset 2px 2px 0 #4a4560,inset -2px -2px 0 #110f1a}
+.pill.o{background:#2a1d10;color:var(--flame);box-shadow:inset 0 0 0 2px var(--gold)}
+.tagp{display:inline-block;font-size:22px;font-weight:600;padding:3px 14px;background:#2a1d10;color:var(--flame);box-shadow:inset 0 0 0 2px var(--gold);white-space:nowrap}
+.tagp.k{background:#2b2740;color:var(--lt);box-shadow:inset 2px 2px 0 #4a4560,inset -2px -2px 0 #110f1a}
+.tagp.g{background:#3d3856;color:var(--lt);box-shadow:none}
+.lista{font-size:30px;padding-left:56px;margin-top:36px!important;color:var(--lt)}
+.lista li{margin-bottom:18px;padding-left:10px}
+.lista li::marker{font:34px var(--fg);color:var(--gold)}
+.big{font:52px/1 var(--fh);color:var(--coin);white-space:nowrap}
+.big.dim{color:var(--oldhi)}
+.figure{box-shadow:inset 0 4px 0 var(--mid);padding-top:18px}
+.sw{display:inline-block;width:22px;height:22px;vertical-align:-3px;margin-right:10px}
+pre.code{font:30px/1.2 var(--fc);color:var(--lt);margin:0;white-space:pre-wrap;padding:22px 30px;width:auto}
+pre.code b{color:var(--gold);font-weight:400}
+table{border-collapse:separate;border-spacing:0;width:100%;margin-top:26px;font-size:25px;padding:10px 14px}
+th{text-align:left;font:15px/1.3 var(--fh);color:var(--gold);padding:12px 14px;border-bottom:3px solid var(--mid)}
+td{padding:12px 14px;border-bottom:2px solid #2b2740;vertical-align:top;color:var(--lt)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+table.eq{font-size:24px;margin-top:18px}
+table.eq td{padding:8px 14px;vertical-align:middle}
+table.eq td:first-child{font-weight:400;white-space:normal;color:var(--dim)}
+table.eq td:last-child{width:230px}
+table.ans{font-size:27px}
+table.ans td{padding:11px 14px;vertical-align:middle}
+table.ans td:first-child{font-weight:400;white-space:normal}
+table.ans td:last-child{width:300px}
+table.map{font-size:25px}
+table.map td{padding:11px 14px;vertical-align:middle}
+table.map td:first-child{white-space:normal}
+table.inv{font-size:22px}
+table.inv td{padding:9px 12px;vertical-align:middle}
+.fuentes{font-size:23px;margin-top:28px;display:flex;flex-direction:column;gap:12px;color:var(--lt)}
+.chip2{font-size:21px;font-weight:600;padding:6px 12px;background:#2b2740;color:var(--lt);box-shadow:inset 2px 2px 0 #4a4560,inset -2px -2px 0 #110f1a}
+.chip2.sel{background:#2a1d10;color:var(--flame);box-shadow:inset 0 0 0 2px var(--gold)}
+.fl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fl .ar{font-size:30px;font-weight:700;color:var(--gold)}
+/* barras: un riel de piedra; lo bueno se llena de oro */
+.hb2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px 28px;align-items:center;margin-top:32px}
+.trk{height:64px;position:relative;background:#0d0b15;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #3d3856}
+.trk i{display:block;height:100%;background:#4a4560;box-shadow:inset 0 4px 0 #6b6585,inset 0 -4px 0 #2b2740;transform-origin:left center}
+.trk i.a{background:var(--coin);box-shadow:inset 0 4px 0 var(--coinhi),inset 0 -4px 0 var(--coinlo)}
+.trk b{position:absolute;left:22px;top:50%;transform:translateY(-50%);font:26px var(--fh);color:var(--lt);text-shadow:0 3px 0 #07060c}
+.tb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
+.tb3 .trk{height:54px;margin-top:6px}
+.tb3 .trk b{font-size:20px;left:16px}
+.lv{display:flex;flex-direction:column;gap:20px}
+.lv .trk{height:32px;margin-top:8px}
+.lv .trk.dash{background:none;box-shadow:none;border:3px dashed var(--mid);box-sizing:border-box}
+/* cuadros de herramientas: monedas */
+.sq{display:flex;flex-wrap:wrap;gap:8px;width:490px}
+.sq i{flex:none;width:38px;height:38px;background:var(--old);box-shadow:inset 0 4px 0 var(--oldhi),inset 0 -4px 0 var(--oldlo),inset 4px 0 0 var(--oldlo),inset -4px 0 0 var(--oldlo)}
+.sq.o i{background:var(--coin);box-shadow:inset 0 4px 0 var(--coinhi),inset 0 -4px 0 var(--coinlo),inset 4px 0 0 var(--coinlo),inset -4px 0 0 var(--coinlo)}
+/* línea de tiempo de los hooks */
+.tl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:32px}
+.ev{box-shadow:inset 0 8px 0 var(--mid);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.ev.hk{box-shadow:inset 0 8px 0 var(--gold)}
+.reveal .ev .ex{font-size:22px;padding:14px 18px;line-height:1.3}
+/* subagentes en paralelo: bloques de piedra */
+.gt{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;gap:18px 28px;align-items:center;margin-top:34px}
+.lane{position:relative;height:56px}
+.lane i{position:absolute;top:0;height:100%;background:#35314a;box-shadow:inset 0 4px 0 #4a4560,inset 0 -4px 0 #221e33;transform-origin:left center;display:flex;align-items:center;justify-content:center;font:600 21px var(--fb);color:var(--lt);font-style:normal;white-space:nowrap}
+.lane i.r{background:var(--coin);color:var(--ink);box-shadow:inset 0 4px 0 var(--coinhi),inset 0 -4px 0 var(--coinlo)}
+.lanes{display:flex;flex-direction:column;gap:8px}
+.btn{font:15px var(--fh);padding:0 22px;min-height:52px;display:inline-flex;align-items:center;cursor:pointer;align-self:flex-start;background:var(--panel);color:var(--lt);border:4px solid #07060c;box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo)}
+.btn:hover{background:#221e33}
+.ssteps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
+.sst{display:flex;gap:14px;align-items:flex-start;box-shadow:inset 0 4px 0 var(--gold);padding-top:16px}
+.sst .badge{width:42px;height:42px;font-size:16px}
+.reveal .sst .small{color:var(--lt);font-size:22px;line-height:1.3}
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.caso{padding:24px 26px;display:flex;flex-direction:column;gap:14px;min-height:220px;box-sizing:border-box}
+.caso .res{margin-top:auto;display:flex;gap:14px;align-items:center}
+/* pasillo: puertas ya visitadas quedan abiertas y a oscuras */
+.door.seen{background:#0a0810;color:var(--dim)}
+/* despedida */
+#preguntas{justify-content:center}
+#preguntas .title{font-size:168px;margin-top:0}
+#preguntas .body{color:var(--dim);margin-top:24px}
+#preguntas .floor{top:900px}
+#preguntas .hud{position:absolute;left:112px;right:112px;top:30px}
+.item.fly{z-index:6}
+.torch .fl{display:block}
+/* el personaje en la esquina de cada pantalla, sobre una cornisa */
+.ledge{position:absolute;left:0;bottom:0;width:116px;height:28px;background:var(--slab);box-shadow:0 -4px 0 #5a5476;z-index:2}
+/* guarida del Centinela */
+.arena{position:relative;height:480px;margin-top:6px}
+.arena .floor{top:432px}
+.boss{--k:3;--r:0;--c:0;position:absolute;left:0;top:0;width:calc(128px*var(--k));height:calc(120px*var(--k));z-index:3;pointer-events:none}
+.boss i{position:absolute;inset:0;background:url(boss.png) no-repeat;background-size:calc(512px*var(--k)) calc(840px*var(--k));background-position:calc(var(--c)*-128px*var(--k)) calc(var(--r)*-120px*var(--k));image-rendering:pixelated}
+.rock{--c:0;position:absolute;width:120px;height:120px;background:url(boss.png) no-repeat;background-size:1536px 2520px;background-position:calc(var(--c)*-384px) -2160px;image-rendering:pixelated;z-index:4;pointer-events:none}
+.bhp{position:absolute;right:40px;top:0;display:flex;gap:16px;align-items:center;font:16px var(--fh);color:var(--blood);z-index:2}
+.hpbar{display:flex;gap:6px}
+.hpbar i{width:44px;height:20px;background:var(--blood);box-shadow:inset 0 4px 0 #ff9aa8,inset 0 -4px 0 #6b1d2b}
+.hpbar i.gone{background:#2b2740;box-shadow:inset 0 0 0 3px #3d3856}
+.qbox{position:absolute;left:112px;right:112px;bottom:64px;padding:24px 36px 28px;min-height:200px;box-sizing:border-box}
+.qn{font:16px var(--fh);color:var(--blood)}
+.qq{font-size:34px;line-height:1.25;font-weight:600;margin-top:12px}
+.qans{font-size:32px;line-height:1.3;color:var(--wax);margin-top:14px}
+.qs{display:none}
+
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;font:600 25px/1.25 var(--fb);color:var(--lt);background:#221e33;border:0;padding:10px 16px;cursor:pointer;box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo)}
+.opt:hover:not(:disabled),.opt:focus-visible{background:#2b2740;color:var(--flame)}
+.opt.ok{background:#2a1d10;color:var(--flame);box-shadow:inset 0 0 0 3px var(--gold)}
+.opt.bad{background:#2a1418;color:var(--dim);text-decoration:line-through;box-shadow:inset 0 0 0 3px #6b1d2b}
+.opt:disabled{cursor:default}
+
+/* ataque con guitarra: cuadros de 96x70, la gorra en el mismo lugar que en los cuadros normales */
+.spr.gtr{right:auto;width:calc(96px*var(--k));background-image:url(guitar.png);background-size:calc(768px*var(--k)) calc(70px*var(--k));background-position:calc(var(--c)*-96px*var(--k)) 0}
+.bolt{position:absolute;left:0;top:0;width:96px;height:56px;z-index:5;pointer-events:none}
+/* ataques v2 del Centinela: cuerpo debajo del personaje, efectos encima; reflejado con el jefe a la izquierda */
+.catk{position:absolute;display:none;width:calc(512px*3.75);height:calc(288px*3.75);pointer-events:none;z-index:2}
+.catk.ce{z-index:4}
+/* el combate ocupa la pantalla entera: piso de borde a borde, título y vida al centro, entre los dos lados del jefe */
+#jefe{overflow:hidden}
+#jefe .arena .floor{left:-112px;right:-112px}
+#jefe .title{text-align:center;text-shadow:4px 0 #0c0a16,-4px 0 #0c0a16,0 4px #0c0a16,0 -4px #0c0a16,4px 4px #0c0a16,-4px 4px #0c0a16,4px -4px #0c0a16,-4px -4px #0c0a16}
+#jefe .bhp{right:auto;left:50%;translate:-50% 0;top:-4px;padding:8px 14px;background:rgb(12 10 22/.85);box-shadow:inset 0 0 0 3px #3d3658}
+#jefe .hpbar i{width:34px}
+.catk canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.hero.flip .spr{scale:-1 1;transform-origin:calc(29px*var(--k)) 50%}
+.bolt .ic{width:100%;height:100%}
+/* fondo de las salas: pilares con estandarte de la sala, ventana con luna, rayo de luz, piso y brasas */
+section.in{z-index:0}
+.decor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pillar{position:absolute;top:0;bottom:0;width:84px;background:linear-gradient(90deg,#120f1b 0 8px,#2b2740 8px 14px,#221e33 14px 70px,#120f1b 70px 76px,#0b0912 76px)}
+.pillar.l{left:14px}.pillar.r{right:14px}
+.pillar::before{content:"";position:absolute;left:-10px;right:-10px;top:96px;height:22px;background:#3d3856;box-shadow:inset 0 4px 0 #5a5476,inset 0 -4px 0 #221e33}
+.banner{position:absolute;top:118px;width:60px;height:150px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);display:grid;place-items:start center;padding-top:30px;box-sizing:border-box;box-shadow:inset 0 6px 0 var(--gold),inset 4px 0 0 rgb(0 0 0/.25)}
+.banner.l{left:26px}.banner.r{right:26px}
+.banner .ic{width:40px;height:40px}
+.win{position:absolute;left:50%;top:110px;width:320px;height:540px;translate:-50% 0;opacity:.28;background:radial-gradient(circle at 50% 30%,rgb(242 230 194/.6),transparent 40%),linear-gradient(#2a2552,#141228);clip-path:polygon(0 30%,10% 14%,25% 5%,50% 0,75% 5%,90% 14%,100% 30%,100% 100%,0 100%)}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#0a0812 47% 53%,transparent 53%),linear-gradient(transparent 48%,#0a0812 48% 51%,transparent 51%)}
+.beam{position:absolute;left:24%;top:0;width:1000px;height:1100px;background:linear-gradient(112deg,transparent 34%,rgb(200 190 255/.06) 46%,transparent 58%)}
+.ground2{position:absolute;left:0;right:0;bottom:0;height:28px;background:var(--slab);box-shadow:0 -4px 0 #5a5476}
+.ember{position:absolute;bottom:20px;width:6px;height:6px;background:var(--fire);box-shadow:0 0 6px var(--fire);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .ember{animation:ember var(--d,9s) linear var(--w,0s) infinite}
+  .torch::before{animation:glow 2.4s steps(3) infinite}
+  .aha.shine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgb(255 220 140/.35) 50%,transparent 65%);animation:shine 1.4s ease-out 1 both}
+}
+@keyframes ember{0%{opacity:0;translate:0 0}10%{opacity:.9}80%{opacity:.5}100%{opacity:0;translate:var(--x,20px) -820px}}
+@keyframes glow{50%{opacity:.7}}
+@keyframes shine{from{translate:-100% 0}to{translate:100% 0}}
+
+/* vitral del color de la sala con nubes que cruzan la luna, tinte de la sala, telarañas */
+.tint{position:absolute;inset:0;background:var(--rc);opacity:.1}
+.win{opacity:.42;background:radial-gradient(circle at 50% 28%,#f2e6c2 0 9%,rgb(242 230 194/.35) 13%,transparent 32%),linear-gradient(150deg,var(--rc) 0 22%,#1d1840 22% 40%,var(--rc) 40% 58%,#1d1840 58% 76%,var(--rc) 76%);overflow:hidden}
+.cloud{position:absolute;top:22%;left:-40%;width:46%;height:26px;background:#3a3466;box-shadow:30px -14px 0 -4px #3a3466,60px 0 0 #3a3466;opacity:.85}
+.cloud.c2{top:40%;height:18px;opacity:.6}
+.web{position:absolute;top:0;width:128px;height:128px;opacity:.35}
+.web.l{left:98px}.web.r{right:98px;scale:-1 1}
+.web .ic{width:128px;height:128px}
+@media (prefers-reduced-motion:no-preference){
+  .cloud{animation:cloud 26s linear infinite}
+  .cloud.c2{animation-duration:38s;animation-delay:-14s}
+  .banner{animation:flutter 3.2s ease-in-out infinite;transform-origin:50% 0}
+  .banner.r{animation-delay:-1.6s}
+  .strip .cn .ic{animation:glow 1.2s steps(2) infinite}
+}
+@keyframes cloud{to{translate:320% 0}}
+@keyframes flutter{50%{transform:skewX(3deg) scaleY(.97)}}
+
+@keyframes spin{to{rotate:360deg}}
+@keyframes sway{50%{rotate:3deg}}
+/* guitarra: rayo más grande y notas */
+.bolt{width:192px;height:112px}
+.nfx{position:absolute;width:42px;height:54px;z-index:5;pointer-events:none}
+.nfx .ic{width:42px;height:54px}
+/* subjefes de sala */
+.mini{--k:2;--b:0;--c:0;position:absolute;right:150px;bottom:28px;width:calc(120px*var(--k));height:calc(96px*var(--k));z-index:3;pointer-events:none;translate:480px 0}
+.mini>i{position:absolute;inset:0;background:url(minis.png) no-repeat;background-size:calc(480px*var(--k)) calc(768px*var(--k));background-position:calc(var(--c)*-120px*var(--k)) calc(var(--b)*-96px*var(--k));image-rendering:pixelated}
+.mhp{position:absolute;left:0;right:0;top:-34px;display:flex;gap:10px;align-items:center;justify-content:center;font:12px var(--fh);color:var(--blood)}
+.mhp .hpbar i{width:24px;height:12px}
+.bolt.sm{width:96px;height:56px}
+/* franja de pelea: el contenido termina antes para que el combate no tape texto */
+.reveal .slides>section[data-mini]{padding-bottom:240px}
+.mfx{position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+.mfx .ic{width:100%;height:100%}
+.mfx.wave{width:104px;height:48px;filter:drop-shadow(0 0 10px #ff6b2c)}
+.mfx.arc{width:128px;height:48px;filter:drop-shadow(0 0 10px #5fe8ff)}
+.mfx.rune{width:63px;height:63px;filter:drop-shadow(0 0 12px #b05cff)}
+.mfx.hook{width:32px;height:44px;rotate:90deg;filter:drop-shadow(0 0 6px #5cffa0)}
+.mfx.chain{height:8px;background:repeating-linear-gradient(90deg,#8a9a90 0 10px,transparent 10px 14px,#5a6a60 14px 24px,transparent 24px 28px);filter:drop-shadow(0 0 4px #5cffa0)}
+.mfx.drone{width:80px;height:60px;filter:drop-shadow(0 0 6px #ffd166)}
+.mfx.sweep{width:96px;height:64px;filter:drop-shadow(0 0 10px #ff4a4a)}
+.mfx.alert{width:24px;height:48px}
+.mfx.bit{width:12px;height:12px;background:var(--bc)}
+.c-3{fill:#5fe8ff}.c-4{fill:#d8fdff}.c-5{fill:#b05cff}.c-6{fill:#f0d0ff}
+@media (prefers-reduced-motion:no-preference){.mini.idle>i{animation:mbob 1s steps(1) infinite}}
+@keyframes mbob{50%{translate:0 -4px}}
+/* salas: cada una con su fondo pixel-art (480x270 a 4x); columnas, ventana y piso ya vienen pintados */
+.decor:not(.th-hall){background-position:0 0;background-size:1920px 1080px;background-repeat:no-repeat;image-rendering:pixelated}
+.th-forge{background-image:url(bg-forge.png)}.th-pipes{background-image:url(bg-pipes.png)}.th-lib{background-image:url(bg-lib.png)}
+.th-vault{background-image:url(bg-vault.png)}.th-hive{background-image:url(bg-hive.png)}.th-clock{background-image:url(bg-clock.png)}
+.th-flood{background-image:url(bg-flood.png)}.th-map{background-image:url(bg-map.png)}.th-exit{background-image:url(bg-exit.png)}.th-lair{background-image:url(bg-lair.png)}
+.decor:not(.th-hall) :is(.pillar,.win,.beam,.web,.tint,.ground2){display:none}
+section:has(>.decor:not(.th-hall))>.ledge{display:none}
+.th-pipes .ember{background:#9ff4ff;box-shadow:0 0 8px #5fe8ff}
+.th-lib .ember{background:#e0b0ff;box-shadow:0 0 8px #b05cff}
+.th-vault .ember{width:4px;height:4px;background:#ffe08a;box-shadow:0 0 6px #d9a441}
+.th-hive .ember{width:10px;height:6px;background:linear-gradient(90deg,#ffd166 0 3px,#1a1006 3px 5px,#ffd166 5px 8px,#1a1006 8px);box-shadow:0 -3px 0 -1px #cfe8ff}
+.th-clock .ember{background:#a8b0d0;box-shadow:none}
+.th-flood .ember{background:#8affc0;box-shadow:0 0 10px #3aff8a}
+.th-exit .ember{background:#ffe08a;box-shadow:0 0 6px #ffb050}
+.th-lair .ember{background:#ff6b2c;box-shadow:0 0 10px #ff2a1a}
+/* lo que se mueve en cada sala: el horno respira, los nodos laten, el reloj marcha, el agua corre */
+.heat{position:absolute;left:744px;bottom:28px;width:432px;height:150px;background:radial-gradient(ellipse at 50% 100%,rgb(255 150 50/.5),transparent 70%)}
+.pulse{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;background:radial-gradient(circle,rgb(95 232 255/.5) 0 12%,rgb(95 232 255/.15) 30%,transparent 60%)}
+.hands{position:absolute;left:960px;top:480px;opacity:.5}
+.hands i{position:absolute;left:-6px;top:0;width:12px;background:#d9a441;transform-origin:50% 0;box-shadow:inset -4px 0 0 #7a5a14}
+.hands .hh{height:170px;rotate:200deg}.hands .mh{left:-4px;width:8px;height:250px}
+.pend{position:absolute;left:956px;top:872px;width:8px;height:120px;background:#7a5a14;transform-origin:50% 0;opacity:.6}
+.pend::after{content:"";position:absolute;left:-22px;bottom:-40px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a 0 12%,#d9a441 14% 55%,#7a5a14 57%)}
+.ripple{position:absolute;left:0;right:0;bottom:0;height:40px;opacity:.45;background:repeating-linear-gradient(90deg,transparent 0 28px,#5cffa0 28px 40px,transparent 40px 92px) 0 6px/100% 4px no-repeat,repeating-linear-gradient(90deg,transparent 0 60px,#2e6a52 60px 76px,transparent 76px 130px) 0 22px/100% 4px no-repeat}
+@media (prefers-reduced-motion:no-preference){
+  .heat{animation:heat 1.6s steps(3) infinite}
+  .pulse{animation:glow 1.4s steps(2) var(--w,0s) infinite}
+  .hands .mh{animation:spin 60s steps(60) infinite}.hands .hh{animation:spin 720s linear infinite}
+  .pend{animation:pend 2s ease-in-out infinite}
+  .ripple{animation:ripple 3s steps(12) infinite}
+}
+@keyframes heat{33%{opacity:.7}66%{opacity:.85}}
+@keyframes pend{0%,100%{rotate:16deg}50%{rotate:-16deg}}
+@keyframes ripple{to{background-position:92px 6px,-130px 22px}}
+/* diapositiva 22: los tiempos caben en su columna */
+.gt{grid-template-columns:240px minmax(0,1fr) 250px}
+.reveal .gt .big{font-size:40px!important}
+/* ocho salas: ocho puertas en el pasillo */
+.doors{grid-template-columns:repeat(8,minmax(0,1fr))}
+/* sala 2: el MCP entre tu agente y el sistema */
+.mflow{display:grid;grid-template-columns:1fr 72px 1.25fr 72px 1fr;align-items:center;gap:14px;margin-top:34px}
+.mflow h3{font-size:30px}
+.mflow .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mflow .ar{height:30px;background:var(--gold);clip-path:polygon(0 50%,24% 0,24% 34%,76% 34%,76% 0,100% 50%,76% 100%,76% 66%,24% 66%,24% 100%)}
+/* la fuente pixel une "fi" en un solo signo que se lee como "A": sin ligaduras */
+.reveal{font-variant-ligatures:none}
+/* tool-que-es: pasos compactos para que quepa sobre la franja de pelea */
+.steps.tq .card{padding:16px 22px;gap:6px}
+.steps.tq .body{font-size:24px}
+/* minijuego reglas o skill: la fila en juego se ilumina y lleva sus dos botones */
+table.ans tr.cur td{background:rgb(217 164 65/.12)}
+table.ans tr.cur td:first-child{box-shadow:inset 6px 0 0 var(--gold);color:var(--flame)}
+table.ans tr.ok td:first-child{color:var(--dim)}
+.rsb{display:inline-flex;gap:10px}
+.rsb .opt{font-size:21px;padding:6px 12px;white-space:nowrap}
+/* lo oculto se queda oculto aunque su clase le dé display */
+.reveal [hidden]{display:none!important}
+/* minijuego de opción múltiple: botones dentro de la tarjeta en juego */
+.mcb{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.mcb .opt{font-size:21px;padding:6px 12px;white-space:nowrap}
+.caso.ok{box-shadow:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),inset 0 0 0 8px #7a5a14}
+/* en las salas con pelea, la nota de fuentes no llega a la columna del subjefe */
+section[data-mini] .note{margin-right:300px}
+/* puertas: un diseño por sala (doors.png, 36x56 a 4x), apoyadas en el piso del pasillo */
+.doors{top:72px;grid-template-columns:repeat(9,minmax(0,1fr))}
+.arch{width:144px;height:224px;padding:0;background:none;clip-path:none;box-shadow:none}
+.door,.door.f1,.door.f2,.door.seen{--d:0;height:100%;clip-path:none;background:url(doors.png) 0 calc(var(--d)*-224px)/576px 2016px no-repeat;image-rendering:pixelated;display:grid;place-items:start center;padding-top:2px;box-sizing:border-box;font:14px var(--fh);color:#ffe08a;text-shadow:2px 2px 0 #000}
+.door.f1{background-position:-144px calc(var(--d)*-224px)}
+.door.f2{background-position:-288px calc(var(--d)*-224px)}
+.door.seen{background-position:-432px calc(var(--d)*-224px);color:var(--dim)}
+.sign{font-size:20px}
+.mfx.thread{width:128px;height:48px;filter:drop-shadow(0 0 10px #c070ff)}
+.th-nexo{background-image:url(bg-nexo.png)}
+/* la barra de vida del subjefe va en el piso, debajo de él: no tapa el texto */
+.mhp{top:auto;bottom:-24px}
+/* Konrad (konrad.png: 6 poses de 120x84 a 2x), su globo de diálogo y el portal */
+.reveal .slides>section[data-npc]{padding-bottom:240px}
+section[data-npc] .note{margin-right:300px}
+.npc{--c:0;position:absolute;right:150px;bottom:28px;width:240px;height:168px;z-index:3;pointer-events:none}
+.npc>i{position:absolute;inset:0;background:url(konrad.png) no-repeat;background-size:2880px 168px;background-position:calc(var(--c)*-240px) 0;image-rendering:pixelated}
+.reveal .bub{position:absolute;right:400px;bottom:44px;width:460px;margin:0;padding:14px 20px;font:600 22px/1.3 var(--fb);color:var(--lt);opacity:0;z-index:4}
+.portal{position:absolute;left:790px;bottom:28px;width:192px;height:192px;background:url(portal.png) 0 0/1920px 1536px no-repeat;opacity:0;z-index:2}
+@media (prefers-reduced-motion:no-preference){.portal{animation:pfx .5s steps(10) infinite,pfy 4s steps(8) infinite}}
+@keyframes pfx{to{background-position-x:-1920px}}
+@keyframes pfy{to{background-position-y:-1536px}}
+/* el ritual de NoName ocupa toda la pantalla; se salta con la flecha o con un clic */
+.ritual{display:none;position:absolute;inset:0;z-index:60;background:#000;cursor:pointer}
+.ritual img{width:1920px;height:1080px;image-rendering:pixelated;display:block}
+/* casos: ocho tarjetas, una por pieza */
+#casos .casos{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#casos .caso{min-height:200px;padding:20px 22px}
+#casos .caso .body{font-size:23px}
+/* Konrad: un destello por pieza entregada; Centinela: zonas marcadas antes de la lluvia de rocas */
+.kdot{position:absolute;width:8px;height:8px;background:#ffd166;rotate:45deg;box-shadow:0 0 8px #ffb030;z-index:4;pointer-events:none}
+.ped.m::after{background:radial-gradient(circle,rgb(176 92 255/.35),transparent 65%)}
+/* workflow-agente: la vuelta del agente, dicha en palabras junto a la flecha */
+.fl .loopx{font-size:20px;color:var(--flame);margin-left:8px;white-space:nowrap}
+.c-0{fill:#ff8a8a}.c-7{fill:#5cffa0}.c-8{fill:#c8ffd8}.c-9{fill:#1e6a3a}
+/* legibilidad: la gótica queda solo en el título de la portada; títulos, nombres y etiquetas van en Pixelify Sans negrita.
+   Press Start 2P se queda en números y botones cortos, donde se lee bien. */
+.reveal h2{font-family:var(--fb);font-weight:700;letter-spacing:.5px}
+.hallway h2{font-size:88px}
+.reveal .title{font:700 50px/1.12 var(--fb);letter-spacing:.5px}
+.card h3,.caso h3{font:700 29px/1.15 var(--fb)}
+.hud .lv{font:700 28px/1 var(--fb);letter-spacing:.5px}
+.who,.lab{font:700 30px/1 var(--fb)}
+.lista li::marker{font:700 26px var(--fb)}
+th{font:700 20px/1.3 var(--fb);letter-spacing:.5px}
+.qn{font:700 22px var(--fb)}
+.mhp{font:700 16px var(--fb)}
+.bhp{font:700 20px var(--fb)}
+.node h3{font:700 26px var(--fb)}
+.ground p{font:700 20px var(--fb)}
+/* señuelo: la portada con el formato clásico (paleta y letras de las sesiones 1 y 2) */
+#bait{background:#16181d;color:#f6f3ec;padding:96px 128px 88px;font-family:"DM Sans",Arial,sans-serif}
+#bait .b-bar{width:120px;height:12px;background:#ff6b2c;border-radius:6px}
+#bait .b-kick{font:700 30px "DM Sans",Arial,sans-serif;color:#bcb6a9;margin-top:36px}
+#bait .b-h1{font:800 112px/.95 "Bricolage Grotesque",Arial,sans-serif;letter-spacing:-2px;color:#f6f3ec;margin-top:20px;text-shadow:none}
+#bait .b-hl{color:#ff6b2c}
+#bait .b-lead{font:400 32px "DM Sans",Arial,sans-serif;color:#bcb6a9;margin-top:32px}
+#bait .b-pz{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:56px}
+#bait .b-pz div{height:150px;border-radius:16px;background:#2b2e36;color:#f6f3ec;display:flex;align-items:flex-end;padding:18px;box-sizing:border-box;font:700 24px "DM Sans",Arial,sans-serif}
+#bait .b-pz .m{background:#ff6b2c;color:#16181d}
+#bait .b-pzl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7fr);gap:14px;margin-top:16px}
+#bait .b-pzl p{border-top:4px solid #bcb6a9;padding-top:10px;font:400 24px "DM Sans",Arial,sans-serif;color:#bcb6a9}
+#bait .b-pzl p:first-child{border-color:#ff6b2c}
+#bait .b-by{font:700 28px "DM Sans",Arial,sans-serif;margin-top:auto}
+@media (prefers-reduced-motion:no-preference){#bait.glitch{animation:glitch .5s steps(5) infinite}}
+@keyframes glitch{
+  0%{translate:0 0;filter:none}
+  20%{translate:-14px 4px;filter:drop-shadow(8px 0 #ff2a6a) drop-shadow(-8px 0 #2affea) contrast(1.4)}
+  40%{translate:10px -6px;filter:hue-rotate(90deg) saturate(2)}
+  60%{translate:-6px 0;filter:drop-shadow(-12px 0 #ff2a6a) drop-shadow(12px 0 #2affea) invert(.1)}
+  80%{translate:16px 3px;filter:contrast(2) brightness(1.3)}
+  100%{translate:0 0;filter:none}
+}
+#pix{position:fixed;inset:0;z-index:200;display:none;grid-template-columns:repeat(32,1fr);grid-template-rows:repeat(18,1fr);pointer-events:none}
+#pix i{opacity:0}
+/* el nombre del hechicero, sobre su sprite */
+.npc .kname{position:absolute;left:0;right:0;top:-14px;margin:0;text-align:center;font:700 22px var(--fb);color:#5fe8ff;letter-spacing:1px;text-shadow:0 2px 0 #07060c,0 0 8px rgb(95 232 255/.5)}
+.banner .ic{width:32px;height:32px}
+/* casos: reiniciar u omitir el juego de Konrad */
+.gamectl{position:absolute;right:112px;top:112px;display:flex;gap:12px;z-index:5}
+/* aviso de la música (tecla M) */
+#mus{position:fixed;left:20px;bottom:20px;z-index:300;font:700 18px "Pixelify Sans",sans-serif;color:#ffd166;background:#16121f;padding:8px 14px;box-shadow:inset 0 0 0 3px #d9a441;opacity:0;pointer-events:none}
+#mus.on{animation:musfade 2s ease-out}
+@keyframes musfade{0%,70%{opacity:1}100%{opacity:0}}
+/* dígitos del texto en la letra de los contadores (Press Start 2P), un poco más chicos para ir con el texto */
+.num{font-family:var(--fh);font-size:.74em;font-weight:400;letter-spacing:0;vertical-align:.04em}
+/* el golpe final espera la flecha: aviso sobre el personaje */
+.fintip{position:absolute;left:70px;top:860px;margin:0;padding:6px 12px;font:700 20px var(--fb);color:#ffd166;background:#16121f;box-shadow:inset 0 0 0 3px #d9a441;z-index:6;pointer-events:none}
+.fintip b{font-family:var(--fh);font-size:16px;color:#ff6b2c}
+@media (prefers-reduced-motion:no-preference){.fintip{animation:glow .6s steps(2) infinite}}
+/* la fuente pixel une "fi" y "fl" en un signo que parece "A": sin ligaduras en ningún texto
+   (la propiedad `font:` abreviada las reactiva, por eso va con !important y para todos) */
+*{font-variant-ligatures:none!important}
+/* subagentes en paralelo: reloj común, escala de minutos y bloque activo */
+#gt{position:relative}
+#gt .ph{position:absolute;width:4px;margin-left:-2px;background:#ff6b2c;box-shadow:0 0 10px #ff6b2c;z-index:3;pointer-events:none}
+#gt .ph b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;font:700 18px var(--fb);color:#ff9a3c}
+#gt .axis{position:absolute;height:22px;border-top:3px solid #4a4560;pointer-events:none}
+#gt .axis>span{position:absolute;top:4px;transform:translateX(-50%);font:700 16px var(--fb);color:var(--dim);white-space:nowrap}
+#gt .axis>span:first-child{transform:none}
+#gt .axis>span:last-child{transform:translateX(-100%)}
+#gt .lane i.act{filter:brightness(1.45);box-shadow:inset 0 4px 0 #8a84a8,inset 0 -4px 0 #221e33,0 0 12px rgb(255 209 102/.45)}
+#gt .done,#gt .gain{position:absolute;margin:0;font:700 22px var(--fb);color:#5cffa0;white-space:nowrap}
+#gt .gain{color:#ffd166;font-size:20px}
+/* ajustes de lectura de la carrera: letras separadas, reloj y escala más grandes, aire para la escala */
+#gt .lane i{gap:.35em}
+#gt{padding-bottom:34px}
+#gt .ph b{font-size:24px;background:#16121f;padding:2px 8px;box-shadow:inset 0 0 0 2px #ff6b2c}
+#gt .axis>span{font-size:19px}
+/* control de volumen: discreto, abajo a la izquierda; solo se ve al mover el mouse */
+#vol{position:fixed;left:14px;bottom:14px;z-index:300;display:flex;gap:10px;align-items:center;padding:8px 12px;background:#16121f;box-shadow:inset 0 0 0 3px #4a4560;opacity:0;transition:opacity .3s;font:700 16px "Pixelify Sans",sans-serif;color:#ffd166}
+#vol.show,#vol:hover,#vol:focus-within{opacity:1}
+#vol .vm{background:none;border:0;color:#ffd166;font:700 20px "Pixelify Sans",sans-serif;cursor:pointer;padding:0 4px}
+#vol.muted .vm{color:#6b6585;text-decoration:line-through}
+#vol input{width:120px;accent-color:#d9a441;cursor:pointer}
+#vol .vp{min-width:64px}
+#mus{left:20px;bottom:64px}
+/* control de volumen arriba a la izquierda (Andrés); el aviso de volumen va justo debajo */
+#vol{top:14px;bottom:auto}
+#mus{top:64px;bottom:auto}
+/* más compacto, para no tocar la línea de la sala; el aviso va a su derecha, en la misma fila */
+#vol{top:6px;padding:4px 10px}
+#mus{top:6px;left:300px;padding:6px 12px}
+
+/* votaciones por QR: un diálogo del juego con el QR que se recoge en un indicador de la barra de arriba */
+#vpop{position:absolute;left:545px;width:830px;z-index:6;display:flex;gap:28px;align-items:center;padding:22px 30px;box-sizing:border-box}
+#vpop .vt{flex:1}
+#vpop .who{font-size:34px;margin-bottom:10px}
+#vpop .vq{margin:0;font:600 24px/1.3 var(--fb);color:var(--lt)}
+#vpop .vu{margin:12px 0 0;font:700 20px "DM Sans",sans-serif;color:var(--flame)}
+#vpop .vh{margin:4px 0 0;font:16px "DM Sans",sans-serif;color:var(--dim)}
+#vpop canvas{flex:none;width:170px;height:170px;image-rendering:pixelated}
+/* el indicador de votos se ve como la barra de arriba: hueco biselado, letra pixelada y el número en la letra de los contadores */
+#vchip{position:absolute;left:560px;top:40px;z-index:6;display:flex;align-items:center;gap:12px;height:44px;padding:0 16px 0 3px;background:#0a0812;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 var(--ce,#4a4560);color:var(--lt);white-space:nowrap}
+#vchip canvas{width:38px;height:38px;image-rendering:pixelated}
+#vchip .vu{font:500 17px "Pixelify Sans",sans-serif;color:var(--dim)}
+#vchip .vc{font:500 17px "Pixelify Sans",sans-serif;color:var(--ca,var(--flame))}
+#vchip .vn{font:15px var(--fh);margin-right:8px;text-shadow:0 2px 0 #07060c}
+.opt[data-v]::after{content:attr(data-v);display:inline-block;min-width:1.8em;margin-left:12px;padding:2px 6px;background:#ffd166;color:#16121f;font:.7em/1.2 "Press Start 2P",monospace;text-align:center;vertical-align:middle}
+#vpop .kface{display:none;width:180px;height:126px;margin-top:27px;background:url(konrad.png) no-repeat;background-size:2160px 126px;background-position:-360px 0;image-rendering:pixelated}
+#vpop.k .face{display:none}
+#vpop.k .kface{display:block}
+/* cada sala, su diseño */
+#vpop.r-lib{--panel:#1c1030;--hi:#6a3a90;--lo:#120a1e;--mid:#3a2058}
+#vpop.r-lib .who,#vpop.r-lib .vu{color:#e0b0ff}
+#vpop.r-lib .por{box-shadow:0 0 0 4px #07060c,0 0 0 8px #b05cff;background:radial-gradient(circle at 50% 38%,#4a2a6a,#160c24 75%)}
+#vpop.r-map{--panel:#2a1a10;--hi:#6a4a2a;--lo:#1a100a;--mid:#4a2e18}
+#vpop.r-map .por{background:radial-gradient(circle at 50% 50%,#8a7450,#3a2a14 80%)}
+#vpop.r-lair{--panel:#1e0a0c;--hi:#7a2a1e;--lo:#120406;--mid:#4a1414}
+#vpop.r-lair .who,#vpop.r-lair .vu{color:#ff8a2a}
+#vpop.r-lair .por{box-shadow:0 0 0 4px #07060c,0 0 0 8px #ff6b2c;background:radial-gradient(circle at 50% 38%,#8a2a12,#1e0a0c 75%)}
+#vpop.r-clock{--panel:#1e1612;--hi:#7a5a3a;--lo:#120c08;--mid:#4a3424}
+#vpop.r-clock .who,#vpop.r-clock .vu{color:#ffc27a}
+#vpop.r-clock .por{box-shadow:0 0 0 4px #07060c,0 0 0 8px #c08a3a;background:radial-gradient(circle at 50% 38%,#6a4a2a,#1e1612 75%)}
+#vchip.r-lib{--ce:#6a3a90;--ca:#e0b0ff}
+#vchip.r-map{--ce:#6a4a2a;--ca:#ffd166}
+#vchip.r-lair{--ce:#7a2a1e;--ca:#ff8a2a}
+#vchip.r-clock{--ce:#7a5a3a;--ca:#ffc27a}
+/* fondos más lentos en todas las salas (Andrés): brasas, antorchas, nubes, estandartes y los detalles vivos de cada sala */
+@media (prefers-reduced-motion:no-preference){
+  .decor .ember{animation-duration:calc(var(--d,9s) * 1.8)}
+  .torch::before{animation-duration:4.3s}
+  .torch .fl .ic{animation-duration:.75s}
+  .cloud{animation-duration:47s}
+  .banner{animation-duration:5.8s}
+  .heat{animation-duration:2.9s}
+  .pulse{animation-duration:2.5s}
+  .pend{animation-duration:3.6s}
+  .ripple{animation-duration:5.4s}
+  .bat .ic{animation-duration:.54s}
+  .tw{animation-duration:4.3s}
+}
+/* el hook paso a paso: los momentos esperan su turno, el actual brilla y la barra muestra cuánto va de la sesión */
+.ev{position:relative}
+.tl5.step .ev:not(.done) .ex{visibility:hidden}
+.tl5.step .ev:not(.done) .strong{color:var(--dim)}
+.reveal .ev.now .ex{box-shadow:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),inset 0 0 0 8px var(--flame)}
+.ev.now{box-shadow:inset 0 8px 0 var(--flame)}
+.tlbar{height:12px;margin-top:16px;background:#0a0812;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #4a4560}
+.tlbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s steps(6,end)}
+.hkstamp{position:absolute;right:-8px;top:-16px;margin:0;padding:4px 12px;background:#a01e2e;color:#fff;font:600 19px "Pixelify Sans",sans-serif;rotate:-8deg;box-shadow:0 0 0 3px #07060c;z-index:2}
+.figure.hold{visibility:hidden}
+/* el hallazgo de GitHub Copilot: antes, después y el resultado, en grande */
+.cop{padding:26px 34px}
+.copg{display:grid;grid-template-columns:auto auto auto 1fr;align-items:center;gap:30px;margin-top:16px}
+.copg .sq{width:370px;margin-top:10px;gap:6px}
+.copg .sq i{width:30px;height:30px}
+.copg .big{margin:4px 0 0}
+.cto{margin:0;font:700 60px "Pixelify Sans",sans-serif;color:var(--gold)}
+.cres{padding-left:30px;box-shadow:inset 4px 0 0 var(--mid)}
+.cres .big{color:var(--flame)}
+/* cómo decide el agente si abre una skill: una cadena corta */
+.chain{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.chain span{padding:10px 16px;background:#0a0812;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #4a4560;font:500 22px "Pixelify Sans",sans-serif;color:var(--lt)}
+.chain span.o{color:#16121f;background:var(--gold)}
+.chain b{font:700 28px "Pixelify Sans",sans-serif;color:var(--gold)}
+/* legibilidad sobre los fondos (Andrés): los bloques que iban sueltos llevan panel; el texto suelto, un contorno oscuro */
+.figure{background:rgb(10 8 18/.84);padding:18px 22px 20px;box-shadow:inset 0 4px 0 var(--mid),inset 3px 0 0 #05040a,inset -3px -3px 0 #2a2640}
+.sst{background:rgb(10 8 18/.84);padding:16px 18px 18px;box-shadow:inset 0 4px 0 var(--gold),inset 3px 0 0 #05040a,inset -3px -3px 0 #2a2640}
+.reveal section div.lv{background:rgb(10 8 18/.84);padding:20px 24px;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #2a2640}
+.reveal section.in :is(p,li,h3):not(.pill,.tagp,.badge){text-shadow:0 2px 0 #07060c,0 0 8px rgb(7 6 12/.9)}
+.reveal .title,.reveal section.hallway>h2{text-shadow:0 6px 0 #0a0812,3px 0 0 #0a0812,-3px 0 0 #0a0812,0 -3px 0 #0a0812}
+.reveal section div.lv{min-width:0;box-sizing:border-box}
+.reveal .split>*{min-width:0}
+ol.lista{background:rgb(10 8 18/.84);padding:22px 30px 22px 64px;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #2a2640}
+/* cierre: la bandeja de tacos (Bandeja-tacos.zip: 60 cuadros de 192x160 a 20 fps, a 3x); entra (0-17) y queda en reposo (18-59) */
+/* riff de la salida: celdas de 77x77 con el pie en la misma línea que el personaje */
+.spr.riff{inset:auto;left:calc(-5px*var(--k));top:calc(-3px*var(--k));width:calc(77px*var(--k));height:calc(77px*var(--k));background-image:url(riff.png);background-size:calc(616px*var(--k)) calc(77px*var(--k));background-position:calc(var(--c)*-77px*var(--k)) 0}
+/* franja naranja: la pregunta de la sala arriba de la respuesta */
+.aht{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ahq{font:600 24px/1.3 var(--fb);color:var(--gold)}
+.bandeja{width:576px;height:480px;margin:4px auto 0;background:url(tacos.png) 0 0/34560px 480px no-repeat;image-rendering:pixelated}
+@media (prefers-reduced-motion:no-preference){.bandeja.go{animation:tin .9s steps(18) both,tidle 2.1s steps(42) .9s infinite}}
+@media (prefers-reduced-motion:reduce){.bandeja{background-position:-17280px 0}}
+@keyframes tin{from{background-position:0 0}to{background-position:-10368px 0}}
+@keyframes tidle{from{background-position:-10368px 0}to{background-position:-34560px 0}}

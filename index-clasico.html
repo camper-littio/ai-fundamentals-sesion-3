@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitación IA · Sesión 3</title>
+<meta name="claude:search" content="Presentación de la sesión 3 de AI Fundamentals: las piezas de un harness de IA y cuándo usar cada una. Siete preguntas con su respuesta sobre herramientas, MCP, skills, permisos, hooks, subagentes y loops, con animaciones, un mapa para elegir y notas para quien presenta. Slide deck, training presentation, capacitación, fondo crema con naranja.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css" integrity="sha384-00HJgkvhQg/fMivqxlNVRtieYgg5TEZRhGeMrd++DHawQP8cydYmUApjuR1hFGJq" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE   work: a teaching deck for the whole company (any area), same voice as session 1
+   IDEA    the pieces around the model: every slide asks which piece, and how much of the table it takes
+   PICTURE cover row of eight pieces; request trip, growing bars, loop rounds, need-to-piece map
+   COLOUR  session 1 palette: paper #f6f3ec, ink #16181d, one orange #ff6b2c
+   TYPE    Bricolage Grotesque 800 titles, DM Sans text, JetBrains Mono commands (session 1)
+   LAYOUT  1920x1080 reveal.js slides, 128px gutters, title block then one figure; reveal scales to any screen */
+:root{--ink:#16181d;--ink2:#262a32;--text:#4a4740;--mut:#bcb6a9;--line:#d6cfbf;--sand:#e8e1d2;--paper:#f6f3ec;--card:#fffdf8;--acc:#ff6b2c;--fd:"Bricolage Grotesque",Arial,sans-serif;--fb:"DM Sans",Arial,sans-serif;--fc:"JetBrains Mono","Courier New",monospace;color-scheme:light}
+html,body{height:100%;margin:0;background:var(--paper)}
+.reveal-viewport{background:var(--paper)}
+.reveal{font-family:var(--fb);font-size:30px;line-height:1.3;color:var(--ink)}
+.reveal .slides{text-align:left}
+.reveal .slides>section{box-sizing:border-box;height:1080px;padding:96px 128px 88px;flex-direction:column}
+.reveal p,.reveal h1,.reveal h2,.reveal h3,.reveal ol,.reveal ul{margin:0}
+.reveal .controls{color:var(--acc)}
+.reveal .progress{color:var(--acc);height:6px}
+.reveal .slide-number{background:transparent;color:var(--text);font:700 20px var(--fb);right:32px;bottom:24px}
+.reveal.has-dark-background .slide-number{color:var(--mut)}
+.reveal a{color:var(--ink);text-decoration-thickness:2px}
+code{font-family:var(--fc);font-size:.9em;background:var(--sand);border-radius:8px;padding:2px 10px;white-space:nowrap}
+.eyebrow{font-size:24px;font-weight:700;color:var(--text)}
+.title{font-family:var(--fd);font-weight:800;font-size:64px;line-height:1.04;letter-spacing:-1px;margin-top:8px;text-wrap:balance}
+.body{font-size:30px;color:var(--text)}
+.strong{font-size:30px;font-weight:700}
+.label{font-size:24px;font-weight:700;color:var(--text)}
+.small{font-size:24px;color:var(--text)}
+.note{font-size:22px;color:var(--text);margin-top:auto;padding-top:20px}
+h3{font-family:var(--fd);font-size:40px;font-weight:700;line-height:1.1}
+.pill{align-self:flex-start;font-size:24px;font-weight:700;padding:6px 18px;border-radius:40px;background:var(--sand)}
+.pill.o{background:var(--acc)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:14px}
+.card.d{background:var(--ink);border-color:var(--ink)}
+.card.d h3{color:var(--acc)}
+.card.d .body,.card.d .small{color:var(--mut)}
+.card.d .strong{color:var(--paper)}
+.card.d code{background:var(--ink2);color:var(--paper)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}
+.split{display:grid;grid-template-columns:1fr 520px;gap:56px;margin-top:40px;align-items:start}
+.strip{margin-top:36px;background:var(--ink);border-radius:16px;padding:26px 40px;display:flex;gap:24px;align-items:center}
+.strip .strong{color:var(--paper)}
+.strip code{background:var(--ink2);color:var(--paper)}
+.reveal .strip a{color:var(--paper)}
+.dot{flex:none;width:16px;height:16px;border-radius:50%;background:var(--acc)}
+.badge{flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)}
+.lista{font-size:32px;padding-left:48px;margin-top:44px!important}
+.lista li{margin-bottom:22px;padding-left:8px}
+.lista li::marker{font-family:var(--fd);font-weight:800;color:var(--acc)}
+.big{font-family:var(--fd);font-weight:800;font-size:72px;line-height:1;letter-spacing:-1px;white-space:nowrap}
+.figure{border-top:2px solid var(--line);padding-top:18px}
+.sw{display:inline-block;width:22px;height:22px;border-radius:5px;vertical-align:-3px;margin-right:10px;box-sizing:border-box}
+/* Cover */
+section.cover{color:var(--paper);background:var(--ink)}
+.cover .bar{width:120px;height:12px;background:var(--acc);border-radius:6px}
+.cover .kicker{font-size:30px;font-weight:700;color:var(--mut);margin-top:36px}
+.cover h1{font-family:var(--fd);font-weight:800;font-size:112px;line-height:.95;letter-spacing:-2px;color:var(--paper);margin-top:20px}
+.cover .hl{color:var(--acc)}
+.cover .lead{font-size:32px;color:var(--mut);margin-top:32px}
+.cover .by{font-size:28px;font-weight:700;margin-top:auto}
+/* Formulario /context */
+.btn:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+.btn{font:700 26px var(--fb);padding:14px 24px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{font-size:20px;padding:8px 16px}
+.btn.ghost.on{background:var(--ink);color:var(--paper)}
+/* Tablas y código */
+table{border-collapse:collapse;width:100%;margin-top:36px;font-size:26px}
+th{text-align:left;font-size:22px;color:var(--text);padding:10px 16px;border-bottom:3px solid var(--ink)}
+td{padding:16px;border-bottom:2px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+pre.code{font-family:var(--fc);font-size:24px;line-height:1.45;background:var(--ink);color:var(--paper);border-radius:14px;padding:28px 32px;margin:0;white-space:pre-wrap;box-shadow:none;width:auto}
+pre.code b{color:var(--acc);font-weight:400}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:20px;align-items:center}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.qa .card{padding:26px;gap:10px}
+.qa .strong{font-size:26px}
+.qa .small{font-size:22px}
+.fuentes{font-size:24px;margin-top:32px;display:flex;flex-direction:column;gap:14px}
+/* Context engineering */
+.chip2{font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
+.chip2.sel{border-color:var(--acc)}
+/* Preguntas por tema y Aha */
+section.topic{justify-content:center}
+.tdots{display:flex;gap:12px}
+.tdots i{display:block;width:56px;height:10px;border-radius:5px;background:#3a3d45}
+.tdots i.done{background:var(--mut)}
+.tdots i.on{background:var(--acc)}
+.reveal .tnum{font-size:28px;font-weight:700;color:var(--mut);margin-top:32px}
+.reveal .tq{font-family:var(--fd);font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-2px;color:var(--paper);margin-top:24px;max-width:1560px;text-wrap:balance}
+.reveal .thint{font-size:32px;color:var(--mut);margin-top:48px}
+.aha{margin-top:28px;background:var(--acc);border-radius:16px;padding:20px 28px;display:flex;gap:22px;align-items:center}
+.aha p{font-size:28px;font-weight:700;color:var(--ink)}
+.aha code{background:rgba(22,24,29,.12)}
+.qa4{grid-template-columns:repeat(4,1fr)}
+.qa4 .strong{font-size:24px}
+.def{margin-top:28px;border-left:6px solid var(--acc);padding:6px 0 6px 24px}
+.def p{font-size:28px;color:var(--text)}
+.def b{color:var(--ink)}
+/* Herramientas de memoria */
+@media (prefers-reduced-motion: reduce){.wseg{transition:none}}
+.ssteps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.sst{display:flex;gap:14px;align-items:flex-start;border-top:3px solid var(--acc);padding-top:14px;transition:opacity .3s,border-color .3s}
+.ssteps.play .sst:not(.on){opacity:.35;border-top-color:var(--line)}
+.sst .badge{width:44px;height:44px;font-size:22px}
+.reveal .sst .small{color:var(--ink);font-size:22px;line-height:1.3}
+/* Sesión 3: piezas */
+.pz{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:56px}
+.pz div{height:150px;border-radius:16px;background:#2b2e36;color:var(--paper);display:flex;align-items:flex-end;padding:18px;box-sizing:border-box;font-size:24px;font-weight:700}
+.pz .m{background:var(--acc);color:var(--ink)}
+.pzl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7fr);gap:14px;margin-top:16px}
+.reveal .pzl p{border-top:4px solid var(--mut);padding-top:10px;font-size:24px;color:var(--mut)}
+.reveal .pzl p:first-child{border-color:var(--acc)}
+table.eq{font-size:26px;margin-top:22px}
+table.eq td{padding:11px 16px;vertical-align:middle}
+table.eq td:first-child{font-weight:400;white-space:normal;color:var(--text)}
+table.eq td:last-child{width:230px}
+.tagp{display:inline-block;font-size:24px;font-weight:700;padding:4px 16px;border-radius:10px;background:var(--acc);white-space:nowrap}
+.hb2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px 28px;align-items:center;margin-top:36px}
+.trk{height:72px;border-radius:12px;background:var(--sand);position:relative}
+.trk i{display:block;height:100%;border-radius:12px;background:var(--mut);transform-origin:left center}
+.trk i.a{background:var(--acc)}
+.trk b{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:800 40px var(--fd);color:var(--ink)}
+.tb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.tb3 .trk{height:60px;margin-top:6px}
+.tb3 .trk b{font-size:32px;left:18px}
+.nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px;margin-top:36px}
+.node{position:relative;border:3px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--card);display:flex;flex-direction:column;gap:6px;transition:background .3s,border-color .3s}
+.node.on{border-color:var(--acc);background:#fff1e8}
+.node:not(:last-child)::after{content:"⇄";position:absolute;right:-47px;top:50%;transform:translateY(-50%);font-size:34px;font-weight:700;color:var(--acc)}
+.reveal .viaja{margin-top:24px;background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 28px;font-family:var(--fc);font-size:26px;min-height:34px}
+.sq{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;width:490px}
+.sq i{flex:none;width:40px;height:40px;border-radius:8px;background:var(--mut)}
+.sq.o i{background:var(--acc)}
+.lv{display:flex;flex-direction:column;gap:22px}
+.lv .trk{height:34px;margin-top:8px}
+.lv .trk.dash{background:none;border:3px dashed var(--mut);box-sizing:border-box}
+table.ans{font-size:28px;margin-top:26px}
+table.ans td{padding:13px 16px;vertical-align:middle}
+table.ans td:first-child{font-weight:400;white-space:normal}
+table.ans td:last-child{width:340px}
+.tl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:36px}
+.ev{border-top:8px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.ev.hk{border-top-color:var(--acc)}
+.reveal .ev .ex{font-size:23px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.3}
+.gt{display:grid;grid-template-columns:260px minmax(0,1fr) 170px;gap:18px 28px;align-items:center;margin-top:40px}
+.lane{position:relative;height:58px}
+.lane i{position:absolute;top:0;height:100%;border-radius:10px;background:var(--ink);transform-origin:left center;display:flex;align-items:center;justify-content:center;font:700 22px var(--fb);color:var(--paper);white-space:nowrap}
+.lane i.r{background:var(--acc);color:var(--ink)}
+.lanes{display:flex;flex-direction:column;gap:8px}
+.fl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fl .ar{font-size:30px;font-weight:800;color:var(--acc)}
+.card.d .chip2{background:var(--ink2);border-color:var(--ink2);color:var(--paper)}
+.card.d .chip2.sel{border-color:var(--acc)}
+.lbars{display:flex;align-items:flex-end;gap:12px;height:310px;border-bottom:2px solid var(--line)}
+.lbars i{flex:1;background:var(--mut);border-radius:6px 6px 0 0;transform-origin:bottom center}
+.lbars i.a{background:var(--acc)}
+.lnum{display:flex;gap:12px;margin-top:6px}
+.reveal .lnum span{flex:1;text-align:center;font-size:20px;color:var(--text)}
+table.map{font-size:27px;margin-top:28px}
+table.map td{padding:15px 16px;vertical-align:middle}
+table.map td:first-child{white-space:normal}
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.caso{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:16px;min-height:236px;box-sizing:border-box}
+.caso .res{margin-top:auto;display:flex;gap:14px;align-items:center}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.six .card{padding:24px 26px;gap:8px}
+table.inv{font-size:23px;margin-top:24px}
+table.inv td{padding:11px 14px;vertical-align:middle}
+@media (prefers-reduced-motion: reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section id="cover" class="cover" data-background-color="#16181d">
+<div class="bar"></div>
+<p class="kicker">AI Fundamentals · Sesión 3</p>
+<h1>Las piezas<br>del <span class="hl">harness</span></h1>
+<p class="lead">¿Qué uso para qué?</p>
+<div class="pz" aria-hidden="true"><div class="m">Modelo</div><div>Herramientas</div><div>MCP</div><div>Skills</div><div>Permisos</div><div>Hooks</div><div>Subagentes</div><div>Loops</div></div>
+<div class="pzl" aria-hidden="true"><p>Piensa</p><p>El harness: todo lo que le permite trabajar</p></div>
+<p class="by">Andrés Campero · jueves 17 de diciembre</p>
+<aside class="notes">La pieza naranja es el modelo, lo que vimos en la sesión 1. Las otras siete son el harness. Hoy vemos para qué sirve cada una y cómo saber cuál necesitas.</aside>
+</section>
+
+<section id="repaso-s2">
+<p class="eyebrow">Venimos de la sesión 2</p>
+<h2 class="title">Tres ideas de la semana pasada</h2>
+<div class="g3">
+<div class="card in"><h3>El contexto es una mesa</h3><p class="body">El modelo solo ve lo que está encima, y la mesa tiene un tamaño fijo.</p></div>
+<div class="card in"><h3>La memoria es un archivo</h3><p class="body">El modelo no recuerda: en cada sesión vuelve a leer las reglas que le dejaste escritas.</p></div>
+<div class="card in"><h3>Más no es mejor</h3><p class="body">Lo que sobra en la mesa distrae. Dale lo justo para la tarea.</p></div>
+</div>
+<div class="strip in"><div class="dot"></div><p class="strong">Hoy: las piezas que ponen y quitan cosas de esa mesa, y cuándo usar cada una.</p></div>
+<aside class="notes">Un minuto. Si alguien faltó a la sesión 2, con estas tres frases puede seguir hoy. Cada pieza de hoy la vamos a medir con la misma pregunta: cuánto ocupa en la mesa.</aside>
+</section>
+
+<section id="harness">
+<p class="eyebrow">Antes de empezar</p>
+<h2 class="title">¿Qué es el harness?</h2>
+<div class="def in" style="margin-top:22px"><p><b>Harness:</b> todo lo que rodea al modelo para que pueda trabajar. Claude Code, Cursor y Codex son harnesses. Piensa en alguien muy capaz en su primer día de trabajo:</p></div>
+<table class="eq">
+<thead><tr><th>Lo que le das a una persona nueva</th><th>Lo que le da el harness al modelo</th><th>La pieza</th></tr></thead>
+<tbody>
+<tr class="in"><td>Un computador para leer, escribir y buscar</td><td>Acciones que puede ejecutar</td><td><span class="tagp">Herramientas</span></td></tr>
+<tr class="in"><td>Acceso a los sistemas: calendario, Slack, Notion</td><td>Conexiones a esos sistemas</td><td><span class="tagp">MCP</span></td></tr>
+<tr class="in"><td>El manual de cada proceso</td><td>Instrucciones que abre cuando las necesita</td><td><span class="tagp">Skills</span></td></tr>
+<tr class="in"><td>Lo que puede aprobar y lo que no</td><td>Reglas para permitir, preguntar o bloquear</td><td><span class="tagp">Permisos</span></td></tr>
+<tr class="in"><td>Controles que funcionan solos, como el torniquete</td><td>Acciones automáticas en momentos fijos</td><td><span class="tagp">Hooks</span></td></tr>
+<tr class="in"><td>Colegas a quienes encargarles algo</td><td>Otros agentes, cada uno con su propia mesa</td><td><span class="tagp">Subagentes</span></td></tr>
+<tr class="in"><td>Una rutina: cada lunes, o hasta terminar</td><td>Repetir hasta cumplir una condición</td><td><span class="tagp">Loops</span></td></tr>
+</tbody>
+</table>
+<div class="strip" style="margin-top:26px;padding:22px 40px"><div class="dot"></div><p class="strong">Sin nada de esto, la persona más capaz solo puede conversar. El modelo, igual.</p></div>
+<p class="note">Claude Code, “How Claude Code works”: el harness es la capa que da las herramientas y maneja el contexto que el modelo ve.</p>
+<aside class="notes">Esta comparación nos acompaña toda la sesión. Leer dos o tres filas, no todas: cada una tiene su tema. Lo importante es la idea: el modelo piensa, pero no tiene manos, ni accesos, ni manuales. Todo eso se lo da el harness. El torniquete es el ejemplo de un hook: no le pide a nadie que se acuerde de timbrar, simplemente no abre.</aside>
+</section>
+
+<section id="preguntas-hoy">
+<p class="eyebrow">Lo que vamos a resolver hoy</p>
+<h2 class="title">Siete preguntas, una por tema</h2>
+<ol class="lista" style="font-size:30px">
+<li class="in">Si el modelo es el mismo, ¿por qué en una herramienta me va mejor que en otra?</li>
+<li class="in">¿Cómo llega a mi calendario un modelo que solo escribe texto?</li>
+<li class="in">¿Por qué le explico lo mismo al agente cada semana?</li>
+<li class="in">Le dije que nunca lo hiciera. ¿Por qué lo hizo?</li>
+<li class="in">¿Cuándo conviene que un agente le encargue trabajo a otro?</li>
+<li class="in">¿Puede el agente trabajar solo hasta terminar?</li>
+<li class="in">Con tantas piezas, ¿cuál uso para qué?</li>
+</ol>
+<div class="strip"><div class="dot"></div><p class="strong">Cada tema abre con su pregunta y cierra con la respuesta en naranja. Al final las repasamos juntos.</p></div>
+<aside class="notes">Leerlas en voz alta. Preguntar a cuántos les ha pasado la 3 o la 4: casi siempre levantan la mano todos.</aside>
+</section>
+
+<section id="t1" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="tnum">Tema 1 de 7 · El harness</p>
+<h2 class="tq">Si el modelo es el mismo, ¿por qué en una herramienta me va mejor que en otra?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="mismo-modelo">
+<p class="eyebrow">El harness · la evidencia</p>
+<h2 class="title">El mismo modelo pasó de 42 % a 78 % al cambiar de harness</h2>
+<div class="def in"><p><b>La prueba:</b> tomar un estudio científico publicado, correr su código y llegar a los mismos resultados. El modelo no cambió: Claude Opus 4.5 en los dos casos.</p></div>
+<div class="hb2">
+<p class="strong">CORE-Agent</p><div class="trk"><i style="width:42.22%"></i><b>42 %</b></div>
+<p class="strong">Claude Code</p><div class="trk"><i class="a" style="width:77.78%"></i><b>78 %</b></div>
+</div>
+<div class="g2" style="margin-top:40px">
+<div class="figure in"><p class="label">Lo que cambió</p><p class="body" style="margin-top:6px">Todo lo que rodea al modelo: sus herramientas, sus instrucciones y su forma de trabajar.</p></div>
+<div class="figure in"><p class="label">También costó menos</p><p class="body" style="margin-top:6px">La prueba completa costó 169 dólares con el primero y 87 con el segundo.</p></div>
+</div>
+<p class="note">Princeton HAL, CORE-Bench Hard (dic 2025): 42,22 % y 77,78 % con Claude Opus 4.5. El resultado con Claude Code lo envió un participante externo; con revisión manual de las respuestas sube a 95,5 %, cifra que no se compara con el 42 %.</p>
+<aside class="notes">El mensaje: no siempre es “la IA no sirve para esto”. A veces es el equipo que le diste. Es como la misma persona con y sin computador. Si preguntan por el 95 %: es el mismo resultado después de que los autores revisaron las respuestas a mano; como no hicieron lo mismo con el 42 %, la comparación justa es 42 contra 78.</aside>
+</section>
+
+<section id="no-hay-mejor">
+<p class="eyebrow">El harness · la evidencia</p>
+<h2 class="title">No hay un harness que sea el mejor con todos los modelos</h2>
+<div class="def in"><p><b>Otra prueba:</b> 89 trabajos difíciles en un computador, como configurar un servidor o recuperar archivos. Cada par de barras es un mismo modelo con dos harnesses.</p></div>
+<div class="tb3">
+<div class="in"><p class="strong" style="margin-bottom:14px">GPT-5</p><p class="small">Codex CLI</p><div class="trk"><i class="a" style="width:49.6%"></i><b>49,6 %</b></div><p class="small" style="margin-top:14px">Mini-SWE-Agent</p><div class="trk"><i style="width:33.9%"></i><b>33,9 %</b></div></div>
+<div class="in"><p class="strong" style="margin-bottom:14px">Gemini 2.5 Pro</p><p class="small">Terminus 2</p><div class="trk"><i class="a" style="width:32.6%"></i><b>32,6 %</b></div><p class="small" style="margin-top:14px">OpenHands</p><div class="trk"><i style="width:15.7%"></i><b>15,7 %</b></div></div>
+<div class="in"><p class="strong" style="margin-bottom:14px">Claude Opus 4.5</p><p class="small">Terminus 2</p><div class="trk"><i class="a" style="width:57.8%"></i><b>57,8 %</b></div><p class="small" style="margin-top:14px">Claude Code</p><div class="trk"><i style="width:52.1%"></i><b>52,1 %</b></div></div>
+</div>
+<div class="aha" style="margin-top:40px"><p>El modelo piensa; el harness le da con qué trabajar. Cambiar las piezas cambia el resultado, aunque el modelo sea el mismo.</p></div>
+<p class="note">Terminal-Bench 2.0 (arXiv 2601.11868, tabla 2, ene 2026), con márgenes de unos 3 puntos. Los autores aclaran que elegir el modelo suele pesar más que elegir el harness.</p>
+<aside class="notes">La slide anterior podría sonar a “usen Claude Code y ya”. No: en esta prueba, el mismo Opus 4.5 salió un poco mejor con otro harness. La conclusión honesta tiene dos partes: las piezas importan mucho, y el modelo suele importar todavía más. Los nombres raros son harnesses de investigación; no hay que aprendérselos.</aside>
+</section>
+
+<section id="t2" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="tnum">Tema 2 de 7 · Herramientas y MCP</p>
+<h2 class="tq">¿Cómo llega a mi calendario un modelo que solo escribe texto?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="viaje">
+<p class="eyebrow">Herramientas y MCP · cómo funciona</p>
+<h2 class="title">Le preguntas por tu día, y la pregunta hace este viaje</h2>
+<div class="nodes">
+<div class="node"><h3>Modelo</h3><p class="small">Decide qué necesita</p></div>
+<div class="node"><h3>Harness</h3><p class="small">Revisa el permiso y ejecuta</p></div>
+<div class="node"><h3>MCP</h3><p class="small">Habla el idioma del sistema</p></div>
+<div class="node"><h3>Calendario</h3><p class="small">Tiene los datos</p></div>
+</div>
+<p class="viaja" id="vj" aria-live="off">“Mañana tienes 3 reuniones: a las 9, a las 11 y a las 3.”</p>
+<div class="ssteps" style="grid-template-columns:repeat(5,1fr);margin-top:28px">
+<div class="sst"><span class="badge">1</span><p class="small">El modelo no ve tu calendario: pide verlo.</p></div>
+<div class="sst"><span class="badge">2</span><p class="small">El harness revisa si tiene permiso y hace la llamada.</p></div>
+<div class="sst"><span class="badge">3</span><p class="small">El MCP la traduce a lo que entiende el calendario.</p></div>
+<div class="sst"><span class="badge">4</span><p class="small">El calendario devuelve las reuniones.</p></div>
+<div class="sst"><span class="badge">5</span><p class="small">El modelo las lee y te responde.</p></div>
+</div>
+<button class="btn ghost sm" type="button" data-play="viaje" style="margin-top:22px">Ver otra vez</button>
+<div class="strip" style="margin-top:24px"><div class="dot"></div><p class="strong">El modelo nunca toca tu calendario. Escribe un pedido, y el harness lo ejecuta con tus permisos.</p></div>
+<aside class="notes">Es el mismo agent loop de la sesión 1, con un sistema real al otro lado. Contar los cinco pasos mientras corre la animación. Lo que sorprende a la gente: el modelo no “entra” al calendario. Escribe algo como “quiero ver los eventos de mañana” y alguien más lo hace por él. Y ese alguien usa tus permisos: si tú no puedes ver un calendario, el agente tampoco.</aside>
+</section>
+
+<section id="tools-base">
+<p class="eyebrow">Herramientas y MCP · las que ya trae</p>
+<h2 class="title">Leer y buscar no pregunta; cambiar algo o salir a la web, sí</h2>
+<div class="six" style="margin-top:36px">
+<div class="card in"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:36px">Leer</h3><p style="font-size:20px;padding:4px 14px;align-self:center;white-space:nowrap" class="pill">No pregunta</p></div><p class="small" style="color:#16181d">Abre textos, PDF e imágenes.</p><p class="small">“Resume este contrato en cinco puntos.”</p></div>
+<div class="card in"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:36px">Buscar</h3><p style="font-size:20px;padding:4px 14px;align-self:center;white-space:nowrap" class="pill">No pregunta</p></div><p class="small" style="color:#16181d">Encuentra archivos y lo que dicen por dentro.</p><p class="small">“¿En cuál acta hablamos del descuento?”</p></div>
+<div class="card in"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:36px">Editar</h3><p style="font-size:20px;padding:4px 14px;align-self:center;white-space:nowrap" class="pill o">Pide permiso</p></div><p class="small" style="color:#16181d">Crea archivos y cambia los que ya existen.</p><p class="small">“Corrige la fecha en las tres actas.”</p></div>
+<div class="card in"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:36px">Terminal</h3><p style="font-size:20px;padding:4px 14px;align-self:center;white-space:nowrap" class="pill o">Pide permiso</p></div><p class="small" style="color:#16181d">Corre programas en tu computador.</p><p class="small">“Pasa estos 40 PDF a una sola tabla.”</p></div>
+<div class="card in"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:36px">Web</h3><p style="font-size:20px;padding:4px 14px;align-self:center;white-space:nowrap" class="pill o">Pide permiso</p></div><p class="small" style="color:#16181d">Busca en internet y lee páginas.</p><p class="small">“¿Qué cambió en esta norma este año?”</p></div>
+<div class="card in"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:36px">Coordinar</h3><p style="font-size:20px;padding:4px 14px;align-self:center;white-space:nowrap" class="pill">No pregunta</p></div><p class="small" style="color:#16181d">Te hace preguntas, lanza subagentes y programa tareas.</p><p class="small">“Recuérdame revisar esto a las 4.”</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">Sin herramientas, el modelo solo responde con texto. Con ellas, puede actuar.</p></div>
+<p class="note">Claude Code, “How Claude Code works” y “Tools reference”: permisos por defecto; en modo automático, un clasificador decide la mayoría. Cursor suma un navegador y generación de imágenes. Cada harness trae su propia lista.</p>
+<aside class="notes">Estas son las manos que vienen de fábrica, antes de conectar nada. Cada tarjeta tiene un pedido de ejemplo; leer dos o tres. Lo que hay que notar es la etiqueta: mirar no daña nada, por eso no pregunta; editar, correr programas y salir a internet sí puede tener consecuencias, por eso pide permiso. Si preguntan por Excel y Word: también puede, pero los abre con un programa desde la terminal. Quien usa la app de Claude y no Claude Code verá una lista más corta, y depende de lo que tenga activado. Nadie tiene que nombrar la herramienta: el agente escoge según lo que le pidas.</aside>
+</section>
+
+<section id="tool-mcp">
+<p class="eyebrow">Herramientas y MCP · la diferencia</p>
+<h2 class="title">Una herramienta es una acción; un MCP conecta un sistema</h2>
+<div class="g3">
+<div class="card in"><p class="pill">Herramienta</p><h3>Una acción</h3><p class="body">Leer un archivo, buscar en la web, correr un comando. Las básicas vienen con el harness.</p></div>
+<div class="card in" style="border-color:#ff6b2c"><p class="pill o">MCP</p><h3>Un enchufe estándar</h3><p class="body">Conecta un sistema y trae varias herramientas: del calendario, ver, crear y mover eventos.</p><p class="small">En la app de Claude se llaman conectores.</p></div>
+<div class="card d in"><p class="pill o">Lo que no hace</p><h3>No enseña</h3><p class="body">Un MCP da acceso al sistema. No explica cómo trabaja tu equipo: eso va en una skill o en las reglas.</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">Un MCP de terceros entra con tus permisos y con tus datos. No instales ninguno sin que alguien de seguridad lo revise.</p></div>
+<p class="note">MCP: Model Context Protocol, un estándar abierto que entienden Claude, Cursor y Codex. El mismo conector sirve en los tres.</p>
+<aside class="notes">El enchufe ayuda: antes había que hacer un cable distinto para cada aparato; con un estándar, el mismo enchufe sirve para todos. Confusión frecuente: “ya conecté Notion, ¿por qué no sabe cómo hacemos las minutas?”. Porque conectar da acceso, no conocimiento. Cerrar con el recordatorio de Tech Leadership del 11 de noviembre: no instalar plugins ni MCPs externos por cuenta propia. La seguridad completa la vemos en la sesión 5.</aside>
+</section>
+
+<section id="tools-dar">
+<p class="eyebrow">Herramientas y MCP · darle más</p>
+<h2 class="title">Si le falta una herramienta, hay tres formas de dársela</h2>
+<div class="g3" style="margin-top:36px">
+<div class="card in" style="border-color:#ff6b2c"><p class="pill o">1 · Programa</p><h3>Usar uno que ya existe</h3><p class="body">El agente lo maneja desde la terminal: convertir archivos, recortar un video, revisar un cambio en GitHub.</p><p class="small" style="margin-top:auto"><b>Cuándo:</b> si el sistema ya tiene uno. Suele ser lo más fácil.</p></div>
+<div class="card in"><p class="pill">2 · MCP</p><h3>Conectar el sistema</h3><p class="body">Calendario, Slack, Notion, Linear: el agente entra con tu cuenta y tus permisos.</p><p class="small" style="margin-top:auto"><b>Cuándo:</b> si no hay un programa, o si usas la app y no la terminal.</p></div>
+<div class="card d in"><p class="pill o">3 · Script</p><h3>Que la fabrique</h3><p class="body">“Escribe un script que haga este cuadro.” Lo hace una vez y después solo lo corre.</p><p class="small" style="margin-top:auto"><b style="color:#f6f3ec">Cuándo:</b> si repites el mismo cálculo. Gasta menos y da siempre lo mismo.</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">La terminal es la herramienta más poderosa y la que más cuidado pide: puede hacer en tu computador casi todo lo que haces tú. Lee antes de aprobar.</p></div>
+<p class="note">Claude Code, “Best practices”: si el sistema tiene un programa de terminal, “that’s usually the easiest way in”; para los que no lo tienen, está MCP.</p>
+<aside class="notes">La pregunta práctica: quiero que haga algo y no puede, ¿qué le falta? Primero mirar si ya existe un programa; por ejemplo, para GitHub existe gh y el agente ya lo sabe usar. Si no hay, se conecta con un MCP. Y si es un cálculo propio, que lo fabrique: es el hábito de la sesión 2, pedir un script una vez en lugar de pedir la misma cuenta cada lunes. Sobre la terminal: cuando el harness pregunte “¿puedo correr esto?”, leer la línea; si no se entiende, pedirle que la explique antes de aceptar.</aside>
+</section>
+
+<section id="menos-tools">
+<p class="eyebrow">Herramientas y MCP · cuántas</p>
+<h2 class="title">Con menos herramientas, el agente elige mejor</h2>
+<div class="split" style="grid-template-columns:1fr 1fr;gap:64px;margin-top:32px">
+<div>
+<p class="label">GitHub Copilot recortó las suyas</p>
+<div style="display:grid;grid-template-columns:130px 1fr;gap:26px 20px;align-items:center;margin-top:18px">
+<p class="big" style="color:#4a4740">40</p><div class="sq" id="sq40" style="margin:0"></div>
+<p class="big">13</p><div class="sq o" id="sq13" style="margin:0"></div>
+</div>
+<p class="body" style="margin-top:26px">Resolvió entre <b style="color:#16181d">2 y 5 puntos más</b> de las tareas de prueba, y respondió más rápido.</p>
+</div>
+<div class="steps" style="gap:20px">
+<div class="card in" style="padding:26px;gap:8px"><p class="pill o">Una corrección a la sesión 2</p><p class="body">Los 28K de cuatro MCPs eran el caso de un harness que carga todo al inicio.</p></div>
+<div class="card in" style="padding:26px;gap:8px"><p class="strong">Hoy Claude Code y Codex cargan solo los nombres</p><p class="body">La explicación completa de cada herramienta llega cuando el agente la va a usar.</p></div>
+<div class="card in" style="padding:26px;gap:8px"><p class="strong">Elegir sigue costando</p><p class="body">Con diez herramientas parecidas, es más fácil tomar la equivocada.</p></div>
+</div>
+</div>
+<div class="aha"><p>Escribe un pedido y el harness lo ejecuta; el MCP es la conexión. Conecta solo lo que usas.</p></div>
+<p class="note">GitHub, “How we’re making GitHub Copilot smarter with fewer tools” (nov 2025): cifra propia, que incluye otras mejoras en cómo elige herramientas. Claude Code, “MCP tool search”; Codex, versión 0.142.2. Cursor lo anunció en enero de 2026.</p>
+<aside class="notes">Decir la corrección con tranquilidad: la semana pasada mostramos el caso en que el harness carga todas las definiciones al empezar. Claude Code y Codex ya no lo hacen por defecto: cargan el nombre, y la definición llega al usarla. En Cursor lo anunciaron en enero, pero su documentación actual no lo confirma. Entonces, ¿da igual tener 20 MCPs? No: el espacio importa menos, pero elegir bien entre muchas opciones parecidas sigue siendo difícil, y cada MCP es un acceso más a tus datos. La cifra de GitHub es de ellos mismos, medida con GPT-5 y Sonnet 4.5.</aside>
+</section>
+
+<section id="t3" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<p class="tnum">Tema 3 de 7 · Skills</p>
+<h2 class="tq">¿Por qué le explico lo mismo al agente cada semana?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="skill-que-es">
+<p class="eyebrow">Skills · qué es</p>
+<h2 class="title">Una skill es un manual que el agente abre solo cuando lo necesita</h2>
+<div class="split" style="grid-template-columns:780px 1fr;margin-top:32px">
+<div><p class="label" style="margin-bottom:10px">informe-semanal/SKILL.md</p>
+<pre class="code"><b>name:</b> informe-semanal
+<b>description:</b> Arma el informe semanal de
+soporte. Úsala cuando pidan “el informe”
+o “el semanal”.
+
+1. Toma los casos cerrados de lunes a viernes.
+2. Agrúpalos por motivo, de mayor a menor.
+3. Usa plantilla.md. Máximo una página.
+4. Si falta un dato, pregunta. No lo inventes.</pre></div>
+<div class="lv">
+<p class="label">Cuánto ocupa en la mesa</p>
+<div><p class="strong">Siempre: el nombre y la descripción</p><div class="trk"><i class="a" style="width:4%"></i></div><p class="small" style="margin-top:6px">Una o dos líneas</p></div>
+<div><p class="strong">Cuando pides el informe: los pasos</p><div class="trk"><i class="a" style="width:34%"></i></div><p class="small" style="margin-top:6px">El manual completo, solo en esa conversación</p></div>
+<div><p class="strong">Si hace falta: la plantilla y los ejemplos</p><div class="trk dash"></div><p class="small" style="margin-top:6px">Se quedan en la carpeta hasta que el agente los abre</p></div>
+</div>
+</div>
+<div class="strip" style="margin-top:30px"><div class="dot"></div><p class="strong">Puedes tener veinte manuales en el estante. En la mesa solo está el que vas a usar.</p></div>
+<p class="note">Claude Code, “Skills”: “a skill’s body loads only when it’s used”. Las barras son ilustrativas. En Codex CLI, desde la versión 0.176.0, al inicio va solo el nombre.</p>
+<aside class="notes">Una skill es una carpeta con un archivo de texto. No hay que programar: está escrita en español y cualquiera la puede leer. Arriba va el nombre y cuándo usarla; abajo, los pasos, como se los explicarías a alguien nuevo. Lo interesante es el orden en que carga: siempre está el título; el contenido llega cuando hace falta. Por eso se pueden tener muchas sin llenar la mesa.</aside>
+</section>
+
+<section id="regla-o-skill">
+<p class="eyebrow">Skills · cuándo</p>
+<h2 class="title">¿Va en las reglas o en una skill?</h2>
+<div class="def in" style="margin-top:22px"><p><b>Las reglas</b> se leen en todas las conversaciones. <b>Una skill</b>, solo cuando el tema aparece. ¿Dónde pondrías cada una?</p></div>
+<table class="ans">
+<thead><tr><th>Lo que quieres que sepa</th><th>Dónde va</th></tr></thead>
+<tbody>
+<tr><td>Le hablamos de tú al cliente y firmamos como equipo</td><td><span class="tagp fragment" style="background:#16181d;color:#f6f3ec">Reglas</span></td></tr>
+<tr><td>Los pasos para armar el informe de los lunes</td><td><span class="tagp fragment">Skill</span></td></tr>
+<tr><td>Los montos van con moneda: COP o USD, nunca solo el número</td><td><span class="tagp fragment" style="background:#16181d;color:#f6f3ec">Reglas</span></td></tr>
+<tr><td>Cómo responder una queja formal, con sus plazos y su plantilla</td><td><span class="tagp fragment">Skill</span></td></tr>
+<tr><td>La lista de revisión antes de publicar una versión de la app</td><td><span class="tagp fragment">Skill</span></td></tr>
+</tbody>
+</table>
+<div class="strip"><div class="dot"></div><p class="strong">La prueba: ¿lo necesita en todas las conversaciones? Reglas. ¿Solo a veces? Skill.</p></div>
+<p class="note">Claude Code, “Extend Claude Code”: lo que el agente se equivoca dos veces va en las reglas; el proceso que pegas una y otra vez, en una skill.</p>
+<aside class="notes">Hacerlo como juego: leer la fila, pedir a alguien que responda y después avanzar para mostrar la respuesta. Son cinco clics. La diferencia es de costo: lo que está en las reglas se paga en cada llamada, lo uses o no. Por eso las reglas van cortas, como vimos en la sesión 2, y los procesos largos van en skills.</aside>
+</section>
+
+<section id="skill-crear">
+<p class="eyebrow">Skills · cómo</p>
+<h2 class="title">La descripción decide si la skill se usa o se queda en el estante</h2>
+<div class="g2" style="margin-top:32px">
+<div class="card in" style="padding:28px"><p class="pill">No la va a encontrar</p><p class="body" style="font-family:var(--fc);font-size:24px;color:#16181d">Ayuda con informes.</p><p class="small">¿Cuáles informes? ¿Cuándo? El agente no sabe si aplica y sigue sin ella.</p></div>
+<div class="card in" style="padding:28px;border-color:#ff6b2c"><p class="pill o">La encuentra</p><p class="body" style="font-family:var(--fc);font-size:24px;color:#16181d">Arma el informe semanal de soporte. Úsala cuando pidan “el informe”, “el semanal” o el resumen del lunes.</p><p class="small">Dice qué hace y con qué palabras se lo van a pedir.</p></div>
+</div>
+<p class="label" style="margin-top:32px">Tu primera skill, sin escribirla desde cero</p>
+<div class="ssteps" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
+<div class="sst in"><span class="badge">1</span><p class="small">Haz la tarea una vez con el agente y corrígelo hasta que quede como te gusta.</p></div>
+<div class="sst in"><span class="badge">2</span><p class="small">Pídele: “Convierte lo que acabamos de hacer en una skill, con mis correcciones”.</p></div>
+<div class="sst in"><span class="badge">3</span><p class="small">Ábrela, léela y pruébala en una conversación nueva. Si falla, corrige la skill, no el chat.</p></div>
+</div>
+<div class="aha"><p>Porque lo explicas en el chat, y el chat se borra. Si ya lo explicaste dos veces, conviértelo en una skill.</p></div>
+<aside class="notes">El error más común es una descripción vaga. El agente decide leyendo solo esa línea; si no reconoce la situación, no abre el manual. Escribir las palabras que la gente usa de verdad. Y nadie tiene que empezar con la hoja en blanco: la mejor skill sale de una tarea que ya quedó bien. El paso 3 importa: si la corrección se queda en el chat, la próxima semana toca repetirla.</aside>
+</section>
+
+<section id="t4" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div>
+<p class="tnum">Tema 4 de 7 · Permisos y hooks</p>
+<h2 class="tq">Le dije que nunca lo hiciera. ¿Por qué lo hizo?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="pedir-controlar">
+<p class="eyebrow">Permisos y hooks · la diferencia</p>
+<h2 class="title">Pedirlo no es lo mismo que impedirlo</h2>
+<div class="def in"><p><b>El mismo límite, de tres formas:</b> “no le envíes correos a un cliente sin que yo los revise”.</p></div>
+<div class="g3" style="margin-top:32px">
+<div class="card in"><p class="pill">Instrucción</p><h3>Se lo pides</h3><p class="body">Queda escrito en el pedido o en las reglas. El modelo lo lee, lo interpreta y casi siempre cumple.</p><p class="small" style="margin-top:auto"><b>Quién decide:</b> el modelo.</p></div>
+<div class="card in" style="border-color:#ff6b2c"><p class="pill o">Permiso</p><h3>Tiene que preguntarte</h3><p class="body">La acción “enviar correo” queda en preguntar siempre, o en bloqueada. Sin tu clic, no sale.</p><p class="small" style="margin-top:auto"><b>Quién decide:</b> tú, y el harness lo hace cumplir.</p></div>
+<div class="card in" style="border-color:#ff6b2c"><p class="pill o">Hook</p><h3>Pasa por un control</h3><p class="body">Antes de enviar, corre una revisión automática. Si el correo lleva un número de documento, lo frena.</p><p class="small" style="margin-top:auto"><b>Quién decide:</b> un programa, siempre igual.</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">Si tu frase lleva un “nunca” o un “siempre”, no la dejes solo en el pedido.</p></div>
+<p class="note">Claude Code, “Extend Claude Code”: una instrucción en las reglas o en una skill “is a request, not a guarantee”; un hook que bloquea la acción “is enforcement”.</p>
+<aside class="notes">Retomar lo de la sesión 2: lo que nunca puede pasar va fuera del pedido. Aquí está el porqué. Una instrucción es texto que el modelo lee junto con todo lo demás; si la conversación es larga o hay algo que parece más urgente, puede decidir que no aplica. No es rebeldía: es cómo funciona. El permiso y el hook no pasan por el modelo. Comparar con la oficina: un letrero que dice “no pasar” frente a una puerta con tarjeta.</aside>
+</section>
+
+<section id="hook-momentos">
+<p class="eyebrow">Hooks · cuándo corren</p>
+<h2 class="title">Un hook espera un momento exacto y corre sin que nadie se acuerde</h2>
+<div class="tl5">
+<div class="ev in"><p class="strong">Abre la sesión</p><p class="ex">Carga la fecha de hoy y en qué quedaste ayer.</p></div>
+<div class="ev in"><p class="strong">Envías un pedido</p><p class="ex">Avisa si pegaste una clave por error.</p></div>
+<div class="ev hk in"><p class="strong">Antes de una acción</p><p class="ex">Bloquea borrar archivos o tocar una carpeta protegida.</p></div>
+<div class="ev in"><p class="strong">Después de una acción</p><p class="ex">Revisa el formato y guarda un registro de lo que se hizo.</p></div>
+<div class="ev in"><p class="strong">Termina</p><p class="ex">Te avisa con un sonido para que vuelvas a mirar.</p></div>
+</div>
+<div class="g2" style="margin-top:32px">
+<div class="figure in"><p class="label">Cuánto ocupa en la mesa</p><p class="big" style="margin-top:8px">Nada</p><p class="small" style="margin-top:8px">Corre por fuera del modelo. Solo ocupa si le devuelve un mensaje.</p></div>
+<div class="figure in"><p class="label">Cómo lo creo, si no programo</p><p class="body" style="margin-top:8px">Descríbelo: “cada vez que termines, avísame con un sonido”. El agente lo configura y tú lo apruebas. Para uno que bloquee algo importante, pide ayuda a Tech.</p></div>
+</div>
+<div class="aha"><p>Porque solo se lo pediste. Lo que nunca puede fallar va en un permiso o en un hook: no dependen de que el modelo se acuerde.</p></div>
+<p class="note">Claude Code, “Hooks”. Codex advierte que sus hooks son una ayuda y no una barrera completa: el último control es la cuenta. Si tu usuario no puede borrar algo, el agente tampoco.</p>
+<aside class="notes">El tercer momento, antes de una acción, es el que puede frenarla antes de que pase; por eso está resaltado. Los demás sirven para automatizar cosas pequeñas. Aclarar el límite: un hook no reemplaza los permisos de verdad del sistema. En una empresa que maneja plata de otras personas, el agente debe tener una cuenta que solo pueda hacer lo necesario. Eso lo desarrollamos en la sesión 5, de seguridad.</aside>
+</section>
+
+<section id="t5" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></div>
+<p class="tnum">Tema 5 de 7 · Subagentes</p>
+<h2 class="tq">¿Cuándo conviene que un agente le encargue trabajo a otro?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="sub-paralelo">
+<p class="eyebrow">Subagentes · en paralelo</p>
+<h2 class="title">Tres encargos a la vez, tres resúmenes de vuelta</h2>
+<div class="def in"><p><b>El pedido:</b> “compara estos tres proveedores”. Cada uno tiene decenas de páginas para leer.</p></div>
+<div class="gt" id="gt">
+<div><p class="strong">Uno tras otro</p><p class="small">Todo en tu mesa</p></div>
+<div class="lane"><i style="left:0;width:30%">Proveedor A</i><i style="left:30%;width:30%">Proveedor B</i><i style="left:60%;width:30%">Proveedor C</i><i class="r" style="left:90%;width:10%">Cuadro</i></div>
+<p class="big" style="font-size:52px">20 min</p>
+<div><p class="strong">En paralelo</p><p class="small">Tres mesas aparte</p></div>
+<div class="lanes"><div class="lane"><i style="left:0;width:30%">Subagente A</i></div><div class="lane"><i style="left:0;width:30%">Subagente B</i><i class="r" style="left:30%;width:10%">Cuadro</i></div><div class="lane"><i style="left:0;width:30%">Subagente C</i></div></div>
+<p class="big" style="font-size:52px">8 min</p>
+</div>
+<button class="btn ghost sm" type="button" data-play="sub-paralelo" style="margin-top:26px">Ver otra vez</button>
+<div class="strip" style="margin-top:26px"><div class="dot"></div><p class="strong">Ganas tiempo y tu mesa queda limpia: llegan tres resúmenes, no cien páginas. Los tokens de los tres sí se gastan.</p></div>
+<p class="note">Tiempos ilustrativos. En la sesión 2: los sistemas con varios agentes de Anthropic usaron unas 15 veces más tokens que un chat.</p>
+<aside class="notes">En la sesión 2 vimos el subagente como alguien que lee mucho y devuelve poco. Lo nuevo hoy: se pueden lanzar varios a la vez. Funciona porque leer el proveedor A no depende de leer el B. Si el segundo encargo necesita el resultado del primero, ponerlos en paralelo no sirve. Y no es gratis: se gasta lo mismo o más, solo que más rápido y sin llenar tu mesa.</aside>
+</section>
+
+<section id="sub-ficha">
+<p class="eyebrow">Subagentes · el encargo</p>
+<h2 class="title">Un buen encargo dice qué buscar, qué no tocar y qué devolver</h2>
+<div class="split" style="grid-template-columns:780px 1fr;margin-top:32px">
+<div><p class="label" style="margin-bottom:10px">La ficha de un subagente</p>
+<pre class="code"><b>Nombre:</b> lector-de-encuestas
+<b>Úsalo para:</b> leer encuestas largas y sacar
+los temas que más se repiten.
+<b>Puede:</b> leer archivos.
+<b>No puede:</b> editar, enviar ni borrar.
+<b>Modelo:</b> uno rápido y económico.
+<b>Devuelve:</b> cinco temas, cuántas personas
+mencionan cada uno y una frase de ejemplo,
+sin nombres.</pre></div>
+<div class="steps" style="gap:20px">
+<div class="card in" style="padding:26px;gap:10px;border-color:#ff6b2c"><p class="pill o">Delega si</p><p class="body">Hay mucho que leer, no depende de lo demás y se puede cerrar con un resumen.</p></div>
+<div class="card in" style="padding:26px;gap:10px"><p class="pill">Hazlo tú con el agente si</p><p class="body">Vas a corregir sobre la marcha, o cada paso depende del anterior.</p></div>
+<div class="card in" style="padding:26px;gap:10px"><p class="strong">Empieza de cero</p><p class="body">No sabe lo que hablaste en tu conversación. Todo lo que necesita va en el encargo.</p></div>
+</div>
+</div>
+<div class="aha"><p>Cuando el trabajo es grande, independiente y se puede cerrar con un resumen. Cuida tu mesa, no tu límite de uso.</p></div>
+<aside class="notes">No hay que crear una ficha para usar subagentes: basta con pedir “usa un subagente para leer estas encuestas y devuélveme los cinco temas”. La ficha sirve cuando haces el mismo encargo seguido. Mostrar la línea “No puede”: un subagente que solo lee no puede dañar nada. Y la última: “sin nombres”, para que los datos personales no viajen al resumen.</aside>
+</section>
+
+<section id="t6" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i></div>
+<p class="tnum">Tema 6 de 7 · Loops y workflows</p>
+<h2 class="tq">¿Puede el agente trabajar solo hasta terminar?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="workflow-agente">
+<p class="eyebrow">Loops y workflows · la diferencia</p>
+<h2 class="title">Si ya sabes los pasos, no necesitas un agente que los decida</h2>
+<div class="g2" style="margin-top:36px">
+<div class="card in"><p class="pill">Workflow</p><h3>El camino ya está trazado</h3><div class="fl" style="margin:10px 0"><span class="chip2">Descargar</span><span class="ar">→</span><span class="chip2">Sumar</span><span class="ar">→</span><span class="chip2">Comparar</span><span class="ar">→</span><span class="chip2">Enviar</span></div><p class="body">“Cada lunes, descarga las ventas, súmalas, compáralas con la semana pasada y envía el cuadro.”</p><p class="small">Los pasos son siempre los mismos: es más barato y más fácil de revisar.</p></div>
+<div class="card d in"><p class="pill o">Agente</p><h3>El camino lo decide él</h3><div class="fl" style="margin:10px 0"><span class="chip2 sel">Mirar</span><span class="ar">→</span><span class="chip2 sel">Decidir</span><span class="ar">→</span><span class="chip2 sel">Actuar</span><span class="ar">↺</span></div><p class="body">“Averigua por qué subieron los reclamos esta semana.”</p><p class="small">Nadie sabe de antemano qué hay que revisar: cada hallazgo cambia el siguiente paso.</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">Muchas tareas “para un agente” son una lista de pasos. Escríbela, y usa el modelo solo en el paso que requiere criterio.</p></div>
+<p class="note">Anthropic, “Building effective agents” (dic 2024): en un workflow, los pasos siguen “predefined code paths”; en un agente, el modelo dirige su propio proceso.</p>
+<aside class="notes">Pregunta útil antes de automatizar: ¿puedo escribir los pasos en una servilleta? Si sí, es un workflow. Pedirle al agente que redescubra los mismos cuatro pasos cada lunes gasta tokens y cada tanto sale distinto. El agente vale la pena cuando el camino depende de lo que va encontrando.</aside>
+</section>
+
+<section id="loop">
+<p class="eyebrow">Loops · cuándo parar</p>
+<h2 class="title">Un loop sin freno es una tragamonedas que juega sola</h2>
+<div class="split" style="grid-template-columns:620px 1fr;gap:64px;margin-top:32px">
+<div class="steps" style="gap:20px">
+<p class="label">Los tres frenos</p>
+<div class="step in" style="align-items:flex-start"><span class="badge">1</span><div><p class="strong">Cómo sabe que terminó</p><p class="small" style="margin-top:4px">Algo que se pueda comprobar: “las 40 filas tienen categoría”. No “hasta que quede bien”.</p></div></div>
+<div class="step in" style="align-items:flex-start"><span class="badge">2</span><div><p class="strong">Cuántas vueltas como máximo</p><p class="small" style="margin-top:4px">“Si en 5 intentos no sale, para y cuéntame qué encontraste.”</p></div></div>
+<div class="step in" style="align-items:flex-start"><span class="badge">3</span><div><p class="strong">Qué no puede hacer solo</p><p class="small" style="margin-top:4px">Enviar, pagar, borrar o publicar: ahí para y te pregunta.</p></div></div>
+</div>
+<div>
+<div style="display:flex;gap:48px;align-items:flex-end;margin-bottom:18px"><div><p class="small"><span class="sw" style="background:#ff6b2c"></span>Para en la vuelta 4</p><p class="big" id="lp-a" style="font-size:56px">1.048K</p></div><div><p class="small"><span class="sw" style="background:#bcb6a9"></span>Sigue hasta la 12</p><p class="big" id="lp-b" style="font-size:56px;color:#4a4740">5.448K</p></div><p class="small" style="padding-bottom:6px">tokens en total</p></div>
+<div class="lbars" id="lbars" role="img" aria-label="Doce vueltas de un loop. Cada vuelta gasta más tokens que la anterior, de 190 mil en la primera a 718 mil en la última."></div>
+<div class="lnum" id="lnum" aria-hidden="true"></div>
+<button class="btn ghost sm" type="button" data-play="loop" style="margin-top:14px">Ver otra vez</button>
+</div>
+</div>
+<div class="aha"><p>Sí, si sabe cuándo parar: una forma de comprobar que terminó, un máximo de vueltas y lo que no puede hacer sin ti.</p></div>
+<p class="note">Modelo ilustrativo de la sesión 2: 40K fijos y 3K más por llamada, 4 llamadas por vuelta, sin caché. Claude Code tiene <code>/loop</code> para repetir; Claude Code, Codex y Cursor en la terminal tienen <code>/goal</code>, para trabajar hasta cumplir una condición.</p>
+<aside class="notes">Cada barra es una vuelta, y cada vuelta cuesta más que la anterior porque arrastra la conversación. Parar en la 4 cuesta una quinta parte de llegar a la 12. Recordar la tragamonedas de la sesión 2: un loop sin freno hace lo mismo, pero sin que nadie esté mirando. El freno 1 es el más importante y el que más se olvida. Si no puedes escribir cómo se comprueba, la tarea todavía no está lista para un loop.</aside>
+</section>
+
+<section id="t7" class="topic" data-background-color="#16181d">
+<div class="tdots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div>
+<p class="tnum">Tema 7 de 7 · El mapa</p>
+<h2 class="tq">Con tantas piezas, ¿cuál uso para qué?</h2>
+<p class="thint">Piensa tu respuesta antes de seguir.</p>
+<aside class="notes">Leer la pregunta y dejar unos segundos de silencio. Pedir una o dos respuestas rápidas, sin corregirlas: la respuesta llega al final del tema, en la franja naranja.</aside>
+</section>
+
+<section id="mapa">
+<p class="eyebrow">El mapa</p>
+<h2 class="title">Empieza por lo que necesitas, no por la pieza</h2>
+<table class="map">
+<thead><tr><th>Necesito que el agente…</th><th>La pieza</th><th>Cuánto ocupa en la mesa</th></tr></thead>
+<tbody>
+<tr class="in"><td>sepa algo siempre</td><td><span class="tagp">Reglas</span></td><td>Todo, en cada llamada</td></tr>
+<tr class="in"><td>siga un proceso que a veces se necesita</td><td><span class="tagp">Skill</span></td><td>Una línea; completa al usarla</td></tr>
+<tr class="in"><td>entre a un sistema: calendario, Slack, Linear</td><td><span class="tagp">MCP</span></td><td>Los nombres; el resto al usarla</td></tr>
+<tr class="in"><td>nunca haga algo, o me pregunte antes</td><td><span class="tagp">Permiso</span></td><td>Nada</td></tr>
+<tr class="in"><td>haga algo siempre en el mismo momento</td><td><span class="tagp">Hook</span></td><td>Nada, salvo que devuelva un mensaje</td></tr>
+<tr class="in"><td>lea mucho y me traiga lo importante</td><td><span class="tagp">Subagente</span></td><td>Solo el resumen</td></tr>
+<tr class="in"><td>repita hasta cumplir una condición</td><td><span class="tagp">Loop</span></td><td>Crece con cada vuelta</td></tr>
+</tbody>
+</table>
+<div class="strip"><div class="dot"></div><p class="strong">Y si se resuelve con un buen pedido, no necesitas ninguna.</p></div>
+<p class="note">Basado en la tabla de costos de contexto de “Extend Claude Code”. Los permisos no salen en esa tabla: los aplica el harness, no el modelo. En otros harnesses puede variar.</p>
+<aside class="notes">Esta es la slide para tomarle foto. Leer la primera columna: son necesidades, no tecnología. La última línea importa: las piezas se agregan cuando algo se repite o cuando algo falló, no por si acaso. Un plugin no aparece porque no es otra pieza: es una caja que trae varias de estas juntas.</aside>
+</section>
+
+<section id="casos">
+<p class="eyebrow">El mapa · practiquemos</p>
+<h2 class="title">¿Qué pieza usarías?</h2>
+<div class="casos">
+<div class="caso"><p class="body" style="color:#16181d">“Cada lunes hago el mismo informe y siempre le explico el formato.”</p><div class="res fragment"><span class="tagp">Skill</span><p class="small">Un proceso que se repite</p></div></div>
+<div class="caso"><p class="body" style="color:#16181d">“Quiero que vea mis tareas pendientes en Linear.”</p><div class="res fragment"><span class="tagp">MCP</span><p class="small">Necesita acceso</p></div></div>
+<div class="caso"><p class="body" style="color:#16181d">“Jamás debe publicar sin que yo lo apruebe.”</p><div class="res fragment"><span class="tagp">Permiso</span><p class="small">La frase tiene un “jamás”</p></div></div>
+<div class="caso"><p class="body" style="color:#16181d">“Hay que leer 60 encuestas y sacar los temas principales.”</p><div class="res fragment"><span class="tagp">Subagente</span><p class="small">Mucho que leer, poco que traer</p></div></div>
+<div class="caso"><p class="body" style="color:#16181d">“Siempre escribimos Littio con mayúscula y sin artículo.”</p><div class="res fragment"><span class="tagp">Reglas</span><p class="small">Corto, y aplica siempre</p></div></div>
+<div class="caso"><p class="body" style="color:#16181d">“Quiero saber en qué se gastó el presupuesto de este mes.”</p><div class="res fragment"><span class="tagp" style="background:#16181d;color:#f6f3ec">Ninguna</span><p class="small">Pásale el archivo y pregunta</p></div></div>
+</div>
+<aside class="notes">Seis clics, uno por caso. Dejar que respondan en el chat antes de mostrar cada respuesta. Si alguien defiende otra pieza, preguntar por qué: algunos casos admiten dos. El tercero también puede ser un hook. El último es a propósito: una pregunta de una sola vez no necesita ninguna pieza.</aside>
+</section>
+
+<section id="noname">
+<p class="eyebrow">Un caso de Littio · noname</p>
+<h2 class="title">noname por dentro: las mismas piezas, armadas</h2>
+<div class="def in" style="margin-top:22px"><p><b>noname</b> revisa si un cambio en el código rompe una regla del negocio, antes de que llegue a los clientes.</p></div>
+<div class="six">
+<div class="card in"><span class="tagp" style="align-self:flex-start">Skill</span><p class="strong">El manual</p><p class="small">Dice qué cambio revisar, cómo comprobarlo y cómo reportarlo.</p></div>
+<div class="card in"><span class="tagp" style="align-self:flex-start">Herramienta</span><p class="strong">El programa que prepara</p><p class="small">Junta el cambio con las reglas de ese equipo. Son pasos fijos: un workflow.</p></div>
+<div class="card in"><span class="tagp" style="align-self:flex-start;background:#16181d;color:#f6f3ec">Jev, un router</span><p class="strong">El juez</p><p class="small">Escoge el modelo y juzga regla por regla. Si hay más de 40 reglas, reparte el trabajo en paralelo.</p></div>
+<div class="card in"><span class="tagp" style="align-self:flex-start">Herramienta</span><p class="strong">La comprobación</p><p class="small">Si el juez cita una línea que no existe en el cambio, esa acusación se descarta.</p></div>
+<div class="card in"><span class="tagp" style="align-self:flex-start">Subagente</span><p class="strong">La segunda opinión</p><p class="small">Si el mismo agente escribió el código, otro con la mesa limpia revisa cada hallazgo.</p></div>
+<div class="card in"><span class="tagp" style="align-self:flex-start;background:#e8e1d2">Instrucción</span><p class="strong">Publicar</p><p class="small">El manual dice que solo publique si se lo piden. Para garantizarlo, iría un permiso.</p></div>
+</div>
+<div class="strip" style="margin-top:28px"><div class="dot"></div><p class="strong">El juez es un modelo. Alrededor, el harness prepara, comprueba y reparte el trabajo.</p></div>
+<aside class="notes">Contarlo como una historia: alguien cambió el código, noname lo revisa. Lo que quiero que vean es cuánto de esto no es IA: preparar el cambio y comprobar las citas son pasos fijos. La última tarjeta es el tema 4 en la vida real: hoy, no publicar sin que lo pidan es una instrucción del manual, no un control. Preguntar a la gente cómo lo convertirían en garantía: con un permiso. Dato real para contar: una revisión de octubre juzgó 120 reglas en 4 llamadas en paralelo, con 3 modelos distintos, en unos 5 minutos y por 30 centavos de dólar. Konrad, que está en pruebas, es el agente que corre noname solo cada vez que alguien abre un cambio.</aside>
+</section>
+
+<section id="demo">
+<p class="eyebrow">En vivo</p>
+<h2 class="title">Veamos las piezas funcionando</h2>
+<div class="g3">
+<div class="card in"><span class="badge">1</span><h3>Una pregunta que necesita un MCP</h3><p class="body">“¿Qué reuniones tengo mañana?” Busquen el momento en que el agente pide la herramienta.</p></div>
+<div class="card in"><span class="badge">2</span><h3>Un permiso que frena</h3><p class="body">“Crea una reunión de prueba mañana a las 5.” El harness pregunta antes de hacerlo. Le decimos que no.</p></div>
+<div class="card in"><span class="badge">3</span><h3>Un reporte de noname</h3><p class="body">Un cambio de tarifa que funcionaba bien, pero necesitaba el visto bueno de producto.</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">En cada una, la misma pregunta: ¿qué hizo el modelo y qué hizo el harness?</p></div>
+<aside class="notes">Unos 8 minutos. Antes de la sesión: abrir una conversación nueva con el calendario conectado, comprobar que crear eventos está en “preguntar”, y probar las dos primeras. 1: expandir la llamada a la herramienta para que se vea el pedido del modelo y la respuesta del calendario; usar un día sin reuniones privadas. 2: rechazar el permiso y mostrar cómo sigue el agente. 3: abrir en el navegador un reporte guardado; no llama al modelo ni cuesta nada. Muestra 120 reglas revisadas, 1 violación y 2 cambios que piden visto bueno. Si algo falla en vivo, seguir: las slides anteriores ya cuentan lo mismo.</aside>
+</section>
+
+<section id="inventario">
+<p class="eyebrow">La tarea de la semana pasada</p>
+<h2 class="title">Saca tu inventario: qué tienes y qué usaste</h2>
+<table class="inv">
+<thead><tr><th>Quiero ver…</th><th>App de Claude</th><th>Claude Code</th><th>Cursor</th><th>Codex</th></tr></thead>
+<tbody>
+<tr class="in"><td>MCPs o conectores</td><td>Customize › Connectors</td><td><code>/mcp</code></td><td>Customize</td><td><code>/mcp</code></td></tr>
+<tr class="in"><td>Skills</td><td>Customize › Skills</td><td><code>/skills</code></td><td>Customize › Skills</td><td><code>/skills</code></td></tr>
+<tr class="in"><td>Permisos</td><td>Dentro de cada conector</td><td><code>/permissions</code></td><td>Settings</td><td><code>/permissions</code></td></tr>
+<tr class="in"><td>Hooks</td><td>—</td><td><code>/hooks</code></td><td>Customize › Hooks</td><td><code>/hooks</code></td></tr>
+<tr class="in"><td>Subagentes</td><td>—</td><td>Carpeta .claude/agents</td><td>Carpeta .cursor/agents</td><td>Carpeta .codex/agents</td></tr>
+</tbody>
+</table>
+<div class="g3" style="margin-top:28px">
+<div class="figure in"><p class="strong">¿Lo usaste este mes?</p><p class="small" style="margin-top:6px">Si no, apágalo. Lo vuelves a prender en un minuto.</p></div>
+<div class="figure in"><p class="strong">¿Sabes quién lo hizo?</p><p class="small" style="margin-top:6px">Si es de terceros y nadie lo revisó, avísale a seguridad.</p></div>
+<div class="figure in"><p class="strong">¿Qué te falta?</p><p class="small" style="margin-top:6px">Lo que más repites es tu próxima skill.</p></div>
+</div>
+<div class="aha"><p>La que resuelve algo que ya te pasó: se repite, falta un acceso o algo falló. Empieza con una.</p></div>
+<p class="note">Verificado en la documentación oficial el 15 de diciembre de 2026; la raya es lo que no encontramos documentado. Cursor ahora se llama Grok Build; la tabla es de su app de escritorio. Los nombres de los menús pueden cambiar.</p>
+<aside class="notes">Dar dos minutos para que cada uno abra su herramienta y mire la primera fila. Preguntar: ¿quién encontró algo que no recordaba haber conectado? En la app de Claude, cada conector deja elegir por acción: permitir siempre, preguntar siempre o bloquear. La idea no es tener más piezas: es saber cuáles tienes y para qué.</aside>
+</section>
+
+<section id="repaso">
+<p class="eyebrow">Volvemos a las siete preguntas</p>
+<h2 class="title">Las siete respuestas</h2>
+<div class="qa qa4">
+<div class="card in"><p class="strong">1. Si el modelo es el mismo, ¿por qué en una herramienta me va mejor?</p><p class="small">El modelo piensa; el harness le da con qué trabajar. Cambiar las piezas cambia el resultado.</p></div>
+<div class="card in"><p class="strong">2. ¿Cómo llega a mi calendario un modelo que solo escribe texto?</p><p class="small">Escribe un pedido y el harness lo ejecuta. La herramienta es la acción; el MCP, la conexión.</p></div>
+<div class="card in"><p class="strong">3. ¿Por qué le explico lo mismo cada semana?</p><p class="small">Porque lo explicas en el chat, y el chat se borra. A la segunda vez, conviértelo en una skill.</p></div>
+<div class="card in"><p class="strong">4. Le dije que nunca lo hiciera. ¿Por qué lo hizo?</p><p class="small">Porque solo se lo pediste. Lo que nunca puede fallar va en un permiso o en un hook.</p></div>
+<div class="card in"><p class="strong">5. ¿Cuándo conviene que un agente le encargue trabajo a otro?</p><p class="small">Cuando es grande, independiente y se puede cerrar con un resumen.</p></div>
+<div class="card in"><p class="strong">6. ¿Puede trabajar solo hasta terminar?</p><p class="small">Sí, si sabe cuándo parar: una comprobación, un máximo de vueltas y lo que no puede hacer sin ti.</p></div>
+<div class="card in"><p class="strong">7. Con tantas piezas, ¿cuál uso para qué?</p><p class="small">La que resuelve algo que ya te pasó. Empieza con una.</p></div>
+</div>
+<aside class="notes">Antes de mostrar cada respuesta, pedirle a alguien que la diga con sus palabras.</aside>
+</section>
+
+<section id="llevarse">
+<p class="eyebrow">Para estas semanas</p>
+<h2 class="title">Tres cosas para probar</h2>
+<div class="g3">
+<div class="card d in"><span class="badge">1</span><h3>Apaga una</h3><p class="body">Abre tu inventario y apaga un conector que no usaste este mes.</p></div>
+<div class="card d in"><span class="badge">2</span><h3>Escribe una</h3><p class="body">Toma una tarea que repites y pídele al agente que la convierta en una skill.</p></div>
+<div class="card d in"><span class="badge">3</span><h3>Asegura una</h3><p class="body">Busca un “nunca” en tus instrucciones y conviértelo en un permiso.</p></div>
+</div>
+<aside class="notes">Si solo se llevan una: la segunda. Es la que más tiempo devuelve.</aside>
+</section>
+
+<section id="siguiente">
+<p class="eyebrow">Próxima sesión · enero, fecha por confirmar</p>
+<h2 class="title">Sesión 4: trabajar con agentes</h2>
+<div class="g2">
+<div class="card in"><p class="pill">La pregunta</p><h3>¿Cómo pido algo para que salga bien a la primera?</h3><p class="body">Ejemplos, límites y criterio de terminado; planear antes de hacer, y qué modelo usar según la tarea.</p></div>
+<div class="card d in"><p class="pill o">Tarea</p><h3>Trae un pedido que salió mal</h3><p class="body">Guarda uno que te haya tocado repetir varias veces. En enero lo arreglamos entre todos.</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">Las sesiones hacen una pausa del 21 de diciembre al 1 de enero. ¡Felices fiestas!</p></div>
+<aside class="notes">La sesión 4 es sobre cómo pedir; la 5, sobre seguridad y cómo saber si tu harness está completo. Pedir que borren datos personales del pedido antes de traerlo.</aside>
+</section>
+
+<section id="preguntas" data-background-color="#16181d" style="justify-content:center">
+<h2 class="title" style="color:#f6f3ec;font-size:140px">¿Preguntas?</h2>
+<p class="body" style="color:#bcb6a9;margin-top:24px">La grabación y la presentación se comparten después de la sesión.</p>
+</section>
+
+<section id="feedback">
+<p class="eyebrow">Antes de irte · 2 minutos</p>
+<h2 class="title">¿Qué te pareció?</h2>
+<div class="g2">
+<div class="card in" style="padding:28px"><h3>Utilidad</h3><p class="body">¿Qué tan útil te pareció la sesión, de 1 a 5?</p></div>
+<div class="card in" style="padding:28px"><h3>Lo que faltó</h3><p class="body">¿Sentiste que faltó hablar de algo?</p></div>
+<div class="card in" style="padding:28px"><h3>Esta fase</h3><p class="body">¿Qué tema te hubiera gustado abordar ahora?</p></div>
+<div class="card in" style="padding:28px"><h3>Lo que sigue</h3><p class="body">¿Qué te gustaría saber en las próximas sesiones?</p></div>
+</div>
+<div class="strip"><div class="dot"></div><p class="strong">Encuesta de la sesión 3: el link está en el chat de la reunión</p></div>
+<aside class="notes">Pegar el link de la encuesta en el chat y dejar esta slide en pantalla al cerrar. Dar los dos minutos dentro de la reunión, antes de que la gente se vaya.</aside>
+</section>
+
+<section id="fuentes">
+<p class="eyebrow">Para leer más</p>
+<h2 class="title">Fuentes</h2>
+<div class="fuentes">
+<p>Princeton HAL. <a href="https://hal.cs.princeton.edu/corebench_hard">CORE-Bench Hard</a>: el mismo modelo con dos harnesses, y la <a href="https://substack.com/@sayash/note/c-183913356">nota de Sayash Kapoor (dic 2025)</a>.</p>
+<p>Terminal-Bench 2.0 (2026). <a href="https://arxiv.org/abs/2601.11868">arXiv 2601.11868</a>, tabla 2.</p>
+<p>GitHub (2025). <a href="https://blog.github.com/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/">How we’re making GitHub Copilot smarter with fewer tools</a>.</p>
+<p>Qué pieza usar y cuánto contexto ocupa: <a href="https://code.claude.com/docs/en/features-overview">Claude Code, Extend Claude Code</a>.</p>
+<p>Herramientas: Claude Code, <a href="https://code.claude.com/docs/en/how-claude-code-works">How Claude Code works</a>, <a href="https://code.claude.com/docs/en/tools-reference">Tools reference</a> y <a href="https://code.claude.com/docs/en/best-practices">Best practices</a>; <a href="https://docs.grok.com/build/agents-window/agent/overview">Cursor, Agent</a>.</p>
+<p>MCP: <a href="https://code.claude.com/docs/en/mcp">Claude Code</a>, <a href="https://github.com/openai/codex/releases/tag/rust-v0.142.2">Codex 0.142.2</a> y <a href="https://cursor.com/blog/dynamic-context-discovery">Cursor, Dynamic context discovery (ene 2026)</a>.</p>
+<p>Skills: <a href="https://code.claude.com/docs/en/skills">Claude Code</a>, <a href="https://learn.chatgpt.com/docs/build-skills">Codex</a> y <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">la app de Claude</a>.</p>
+<p>Permisos y hooks: Claude Code, <a href="https://code.claude.com/docs/en/permissions">Permissions</a> y <a href="https://code.claude.com/docs/en/hooks-guide">Hooks</a>; <a href="https://learn.chatgpt.com/docs/hooks">Codex, Hooks</a>.</p>
+<p>Subagentes: <a href="https://code.claude.com/docs/en/sub-agents">Claude Code, Subagents</a> y <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, multi-agent research system (2025)</a>.</p>
+<p>Workflows y agentes: <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents (2024)</a>. Loops: Claude Code, <a href="https://code.claude.com/docs/en/scheduled-tasks">/loop</a> y <a href="https://code.claude.com/docs/en/goal">/goal</a>.</p>
+<p>Conectores en la app de Claude: <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Use connectors to extend Claude’s capabilities</a>.</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js" integrity="sha384-GmftLCwWz/avCuDElCfP/a0D1/vIIAEkE4dY7Lde+s0kpI7KEoclwdce+QxC1h7U" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/notes/notes.min.js" integrity="sha384-RQD9EMyXsgqtoziP1gWQ5pboKqH0T6EqGPXp/r9DNN4t3iNzDnDYeuR0yQOLQ1Yf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.3.6/dist/bundles/anime.umd.min.js" integrity="sha384-9vRST44Fn73oHT4VDpAsh2IzE6BPaA1LyOdc29rnK4IUXjSEqX9Gne96OC1Bmtlb" crossorigin="anonymous"></script>
+<script>
+{
+const A = window.anime;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion = !!A && !still;
+const K = n => Math.round(n).toLocaleString('es-CO') + 'K';
+const $ = id => document.getElementById(id);
+
+$('sq40').innerHTML = '<i></i>'.repeat(40);
+$('sq13').innerHTML = '<i></i>'.repeat(13);
+
+// Modelo ilustrativo de la sesión 2: 40K fijos + 3K por llamada, 4 llamadas por vuelta
+const rounds = Array.from({length: 12}, (_, r) => [1, 2, 3, 4].reduce((s, c) => s + 40 + 3 * (4 * r + c), 0));
+const upTo = n => rounds.slice(0, n).reduce((a, b) => a + b, 0);
+console.assert(upTo(4) === 1048 && upTo(12) === 5448, 'loop: los totales de la slide no cuadran con el modelo');
+$('lbars').innerHTML = rounds.map((v, k) => `<i class="${k < 4 ? 'a' : ''}" style="height:${v / rounds[11] * 100}%"></i>`).join('');
+$('lnum').innerHTML = rounds.map((_, k) => `<span>${k + 1}</span>`).join('');
+
+let timers = [];
+const later = (f, t) => timers.push(setTimeout(f, t));
+const play = {
+  cover(s) {
+    if (!motion) return;
+    const p = s.querySelectorAll('.pz div'), l = s.querySelectorAll('.pzl p');
+    A.utils.set(p, {opacity: 0, y: 40}); A.utils.set(l, {opacity: 0});
+    A.animate(p, {opacity: 1, y: 0, duration: 520, delay: A.stagger(170, {start: 300}), ease: 'outCubic'});
+    A.animate(l, {opacity: 1, duration: 500, delay: A.stagger(1200, {start: 700}), ease: 'outQuad'});
+  },
+  'mismo-modelo': grow, 'no-hay-mejor': grow, 'skill-que-es': grow,
+  viaje(s) {
+    const nodes = [...s.querySelectorAll('.node')], st = [...s.querySelectorAll('.sst')], v = $('vj');
+    const says = ['“Necesito ver el calendario de mañana.”', 'Permiso: puede leer. Llamada: calendario, listar eventos, mañana', 'Traducido al formato que entiende el calendario', '3 eventos: 9:00, 11:00 y 15:00', '“Mañana tienes 3 reuniones: a las 9, a las 11 y a las 3.”'];
+    if (!motion) { nodes[0].classList.add('on'); return; }
+    s.querySelector('.ssteps').classList.add('play');
+    nodes.forEach(x => x.classList.remove('on')); st.forEach(x => x.classList.remove('on')); v.textContent = '…';
+    // ponytail: 2,4 s por paso para narrar en vivo; cambiar este número si se siente lento
+    says.forEach((t, k) => later(() => {
+      nodes.forEach((x, i) => x.classList.toggle('on', i === k % 4)); st[k].classList.add('on'); v.textContent = t;
+      A.animate(v, {opacity: [0, 1], duration: 350, ease: 'outQuad'});
+    }, 600 + k * 2400));
+  },
+  'menos-tools'(s) {
+    if (!motion) return;
+    const q = s.querySelectorAll('.sq i');
+    A.utils.set(q, {opacity: 0});
+    A.animate(q, {opacity: 1, duration: 200, delay: A.stagger(28, {start: 300}), ease: 'outQuad'});
+  },
+  'sub-paralelo'(s) {
+    if (!motion) return;
+    const seq = s.querySelectorAll('#gt > .lane i'), par = s.querySelectorAll('.lanes i:not(.r)'), r = s.querySelector('.lanes .r');
+    A.utils.set([...seq, ...par, r], {scaleX: 0});
+    // 1 minuto del ejemplo = 250 ms
+    let t = 400;
+    [1500, 1500, 1500, 500].forEach((d, k) => { A.animate(seq[k], {scaleX: 1, duration: d, delay: t, ease: 'linear'}); t += d; });
+    A.animate(par, {scaleX: 1, duration: 1500, delay: 400, ease: 'linear'});
+    A.animate(r, {scaleX: 1, duration: 500, delay: 1900, ease: 'linear'});
+  },
+  loop(s) {
+    const a = $('lp-a'), b = $('lp-b'), bars = [...s.querySelectorAll('.lbars i')];
+    if (!motion) return;
+    A.utils.set(bars, {scaleY: 0}); a.textContent = b.textContent = '0K';
+    bars.forEach((x, k) => later(() => {
+      A.animate(x, {scaleY: 1, duration: 350, ease: 'outCubic'});
+      if (k < 4) a.textContent = K(upTo(k + 1));
+      b.textContent = K(upTo(k + 1));
+    }, 500 + k * 420));
+  }
+};
+function grow(s) {
+  if (!motion) return;
+  const b = s.querySelectorAll('.trk i');
+  A.utils.set(b, {scaleX: 0});
+  A.animate(b, {scaleX: 1, duration: 1100, delay: A.stagger(260, {start: 400}), ease: 'outCubic'});
+}
+
+function show(s) {
+  if (!s) return;
+  timers.forEach(clearTimeout); timers = [];
+  if (motion) {
+    const els = s.querySelectorAll('.in'), q = s.querySelector('.tq'), ah = s.querySelector('.aha');
+    if (els.length) { A.utils.set(els, {opacity: 0, y: 24}); A.animate(els, {opacity: 1, y: 0, duration: 520, delay: A.stagger(90, {start: 150}), ease: 'outCubic'}); }
+    if (q) {
+      const h = s.querySelector('.thint');
+      A.utils.set(q, {opacity: 0, y: 40}); A.utils.set(h, {opacity: 0});
+      A.animate(q, {opacity: 1, y: 0, duration: 700, delay: 200, ease: 'outCubic'});
+      A.animate(h, {opacity: 1, duration: 600, delay: 1400, ease: 'outQuad'});
+      A.animate(s.querySelector('.tdots .on'), {scaleX: [0.2, 1], duration: 600, delay: 100, ease: 'outCubic'});
+    }
+    if (ah) { A.utils.set(ah, {opacity: 0, scale: 0.96}); A.animate(ah, {opacity: 1, scale: 1, duration: 500, delay: 1100, ease: 'outCubic'}); }
+  }
+  if (play[s.id]) play[s.id](s);
+}
+
+document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
+  timers.forEach(clearTimeout); timers = []; play[b.dataset.play](b.closest('section'));
+}));
+
+if (window.Reveal) {
+  Reveal.initialize({width: 1920, height: 1080, margin: 0.02, center: false, display: 'flex', hash: false, controls: true, progress: true, slideNumber: 'c/t', transition: 'fade', backgroundTransition: 'fade', plugins: window.RevealNotes ? [RevealNotes] : []})
+    .then(() => show(Reveal.getCurrentSlide()));
+  Reveal.on('slidechanged', e => show(e.currentSlide));
+}
+}
+</script>
+</body>
+</html>

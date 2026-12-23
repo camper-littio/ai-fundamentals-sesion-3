@@ -1,0 +1,11 @@
+# votaciones por QR: el lanzador con la clave y el servidor quedan solo en local
+abrir-con-votos.html
+votos/
+# secretos y archivos locales
+.env*
+**/.env*
+votos/.vercel/
+votos/node_modules/
+.boost/
+**/.boost/
+__pycache__/

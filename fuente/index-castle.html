@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 3 en 8 bits</title>
+<meta name="claude:search" content="Vista previa de una capacitación sobre agentes de IA convertida en videojuego de rol gótico en píxeles. Un personaje con gorra camina cuadro por cuadro por un castillo de noche: pasa frente a reliquias en pedestales, entra por una puerta a la sala del tema, manda un sobre entre modelo, harness, MCP y calendario, y recoge piezas para su inventario. Cuadros de diálogo blancos con borde dorado, antorchas y murciélagos, como un juego retro de castillo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Jacquard+24&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css" integrity="sha384-00HJgkvhQg/fMivqxlNVRtieYgg5TEZRhGeMrd++DHawQP8cydYmUApjuR1hFGJq" crossorigin="anonymous">
+<style>
+/* VOICE   la sesión 3 como juego de rol gótico: un castillo de noche, el presentador camina por sus salas y junta las 8 piezas del harness
+   COLOUR  noche índigo y piedra; todo cuadro es un panel de piedra oscura con marco tallado y texto claro;
+           lo activo se enciende como luz de vela (marco dorado, brillo cálido); fuego naranja (el de la serie) como acento
+   TYPE    Jacquard 24 (gótica en píxeles) para títulos, Pixelify Sans para texto, Press Start 2P para números y HUD
+   SPRITE  hero.png: cuadros de 58x70 px, 8 filas: caminar abajo/arriba/derecha/izquierda (4 cuadros),
+           quieto en 8 vistas, celebrar, caer y aterrizar, saludar (8 cuadros); sin borde claro (solo el contorno oscuro del dibujo); escala entera
+   MOTION  todo a saltos (steps): caminar, antorchas de 3 cuadros, murciélagos de 2, puerta que se abre en 3, polvo, brillos;
+           transición de franjas que se cierran y se abren; anime.js 4.3.6 mueve, escribe (splitText) y escalona */
+:root{--night:#0e0c18;--ink:#1b1830;--wall:#1d1a2c;--stone:#35314a;--stone2:#4a4560;--paper:#fbf6e9;--ptext:#1b1830;--pmut:#5b5470;--lt:#f1e9d6;--dim:#a59fbf;--gold:#d9a441;--fire:#ff6b2c;--flame:#ffd166;--ember:#c94a17;--blood:#ff6b7f;--panel:#16131f;--hi:#6b6585;--lo:#221e33;--mid:#433e5c;--coin:#d9a441;--coinhi:#ffe08a;--coinlo:#8a5a1c;--old:#7d6a4a;--oldhi:#9c8763;--oldlo:#4f422c;--wax:#f3d38a;--wood:#4a2c1a;--wood2:#2e1a10;
+--fg:"Jacquard 24","Pixelify Sans",serif;--fb:"Pixelify Sans","DM Sans",Arial,sans-serif;--fh:"Press Start 2P","Courier New",monospace;--sheet:url(data:image/png;base64,__WALK__);
+--brick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' shape-rendering='crispEdges'%3E%3Crect width='96' height='48' fill='%2314121f'/%3E%3Cg fill='%23211e31'%3E%3Crect width='46' height='22'/%3E%3Crect x='72' y='24' width='24' height='22'/%3E%3Crect y='24' width='22' height='22'/%3E%3C/g%3E%3Cg fill='%231c192b'%3E%3Crect x='48' width='46' height='22'/%3E%3Crect x='24' y='24' width='46' height='22'/%3E%3C/g%3E%3Cg fill='%23292540'%3E%3Crect width='46' height='3'/%3E%3Crect x='48' width='46' height='3'/%3E%3Crect x='24' y='24' width='46' height='3'/%3E%3Crect x='72' y='24' width='24' height='3'/%3E%3Crect y='24' width='22' height='3'/%3E%3C/g%3E%3C/svg%3E");
+--slab:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='48' shape-rendering='crispEdges'%3E%3Crect width='128' height='48' fill='%2312101c'/%3E%3Crect width='62' height='46' fill='%2335314a'/%3E%3Crect x='64' width='62' height='46' fill='%23302c44'/%3E%3Crect width='62' height='5' fill='%234a4560'/%3E%3Crect x='64' width='62' height='5' fill='%234a4560'/%3E%3C/svg%3E");
+color-scheme:dark}
+body.plain{--fb:"DM Sans",Arial,sans-serif}
+html,body{height:100%;margin:0;background:var(--night)}
+.reveal-viewport{background:var(--night)}
+.reveal{font-family:var(--fb);font-size:30px;line-height:1.3;color:var(--lt)}
+.reveal .slides{text-align:left}
+.reveal .slides>section{box-sizing:border-box;height:1080px;padding:36px 112px 64px;flex-direction:column}
+.reveal :where(p,h1,h2,h3,ol){margin:0;padding:0}
+.reveal h1,.reveal h2,.reveal h3{font-weight:400;letter-spacing:0;text-transform:none;color:inherit}
+.reveal .controls{color:var(--gold)}
+.reveal .progress{color:var(--fire);height:8px}
+.reveal .slide-number{background:transparent;color:var(--dim);font:12px var(--fh);right:28px;bottom:22px}
+::selection{background:var(--fire);color:var(--ink)}
+:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+section.in{background:radial-gradient(ellipse 70% 60% at 50% 42%,transparent 30%,rgb(5 4 10/.7) 100%),var(--brick)}
+.ic{display:block;fill:currentColor}
+.c-o{fill:var(--paper)}.c-a{fill:var(--fire)}.c-y{fill:var(--flame)}.c-e{fill:var(--ember)}.c-g{fill:var(--gold)}.c-k{fill:var(--ink)}.c-m{fill:#f2e6c2}.c-w{fill:#c9bfa6}.c-i{fill:#3d3856}.c-n{fill:#0a0812}.c-p{fill:#e2d3b0}.c-q{fill:#a8946a}.c-h{fill:#ffe08a}.c-d{fill:#8a5a1c}.c-u{fill:#a9a2c2}.c-t{fill:#6b6585}.c-c{fill:#bcd8ff}.c-b{fill:#5b8cff}.c-v{fill:#2f4fa8}.c-s{fill:#e0505e}.c-r{fill:#b3263e}.c-1{fill:#6b1d2b}.c-x{fill:#b0703c}.c-f{fill:#7a4a24}.c-2{fill:#4a2a14}
+.pk.back .c-r{fill:var(--gold)}
+/* panel de piedra: contorno negro, bisel claro arriba a la izquierda y oscuro abajo a la derecha, esquinas recortadas */
+.box{position:relative;background:var(--panel);color:var(--lt);border:4px solid #07060c;box-shadow:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),inset 0 0 0 8px var(--mid);clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+/* encendido: marco dorado y luz de vela por dentro */
+.box.lit,.node.on{box-shadow:inset 4px 4px 0 #f0c060,inset -4px -4px 0 #7a4a14,inset 0 0 0 8px #b07a26;background:radial-gradient(ellipse 80% 70% at 50% 25%,rgb(255 150 60/.32),var(--panel) 75%)}
+.floor{position:absolute;left:0;right:0;height:48px;background:var(--slab) repeat-x;box-shadow:0 -4px 0 #5a5476}
+.reveal h2{font:72px/1 var(--fg);color:var(--lt);margin-top:18px;text-shadow:0 6px 0 #0a0812}
+
+/* antorcha: soporte de hierro, llama de 3 cuadros y un halo quieto */
+.torch{position:absolute;width:48px;height:132px;z-index:1}
+.torch::before{content:"";position:absolute;left:-86px;top:-70px;width:220px;height:220px;background:radial-gradient(circle,rgb(255 140 60/.28),transparent 65%)}
+.torch .fl{position:absolute;left:3px;top:0;width:42px;height:60px;overflow:hidden}
+.torch .fl .ic{width:126px;height:60px}
+.torch .sc{position:absolute;left:3px;top:60px;width:42px;height:36px}
+
+.hero{--k:3;--r:4;--c:0;position:absolute;left:0;top:0;width:calc(58px*var(--k));height:calc(70px*var(--k));z-index:3;pointer-events:none;transform-origin:50% 100%}
+.hero::before{content:"";position:absolute;left:26%;right:26%;bottom:calc(var(--k)*-1px);height:calc(var(--k)*2px);background:rgb(0 0 0/.4)}
+.spr{position:absolute;inset:0;background:var(--sheet) no-repeat;background-size:calc(464px*var(--k)) calc(560px*var(--k));background-position-x:calc(var(--c)*-58px*var(--k));background-position-y:calc(var(--r)*-70px*var(--k));image-rendering:pixelated}
+.fx{position:absolute;pointer-events:none;z-index:4;fill:var(--dim)}
+.fx .ic{width:100%;height:100%}
+.fx.sp{fill:var(--flame)}
+@media (prefers-reduced-motion:no-preference){
+  .blink{animation:blink 1s steps(1) infinite}
+  .spr.walk{animation:cycle .48s steps(4) infinite}
+  .torch .fl .ic{animation:flick .42s steps(3) infinite}
+  .bat .ic{animation:flap .3s steps(2) infinite}
+  .rel{animation:bob 1.6s steps(1) infinite}
+  .tw{animation:blink 2.4s steps(1) infinite}
+}
+@keyframes blink{50%{opacity:0}}
+@keyframes idle{50%{transform:translateY(calc(var(--k)*1px))}}
+@keyframes cycle{from{background-position-x:0}to{background-position-x:calc(var(--k)*-232px)}}
+@keyframes talk{50%{transform:translateY(-6px)}}
+@keyframes flick{to{transform:translateX(-126px)}}
+@keyframes flap{to{transform:translateX(-100%)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+.hud{display:flex;align-items:center;gap:36px;height:64px;position:relative;z-index:2}
+.hud .lv{flex:1;font:46px/1 var(--fg);color:var(--gold);text-shadow:0 4px 0 #07060c}
+.hud .lv.flash{color:var(--flame)}
+.lvb{display:flex;gap:12px;align-items:flex-end}
+.lvb i{display:block;width:21px;height:30px;opacity:.55}
+.lvb i .ic{width:21px;height:30px}
+.lvb i.d,.lvb i.c{opacity:1}
+.inv{display:flex;gap:6px;align-items:center}
+.slot{width:44px;height:44px;display:grid;place-items:center;background:#0a0812;box-shadow:inset 3px 3px 0 #05040a,inset -3px -3px 0 #4a4560;color:var(--gold)}
+.slot .ic{width:32px;height:32px;opacity:.28;filter:grayscale(1)}
+.slot.got .ic{opacity:1;filter:none}
+.slot.m{color:var(--fire)}
+.inv .n{font:15px var(--fh);margin-left:10px;min-width:84px;color:var(--lt)}
+
+/* portada: noche afuera del castillo */
+#cover{background:linear-gradient(#0b0915 0 22%,#100d1f 22% 40%,#161230 40% 55%,#1d1740 55% 64%,#0d0b16 64%)}
+#cover h1{font:168px/.92 var(--fg);color:var(--lt);margin-top:70px;text-shadow:0 8px 0 #0a0812,0 0 0 transparent;position:relative;z-index:2}
+#cover .lead{font-size:46px;color:var(--dim);margin-top:26px;position:relative;z-index:2}
+#cover .start{display:flex;gap:16px;align-items:center;font:20px var(--fh);color:var(--flame);margin-top:30px;position:relative;z-index:2}
+#cover .start .ic{width:14px;height:24px;fill:var(--fire)}
+.stars{position:absolute;left:0;top:0;width:4px;height:4px;background:#d8cfee;box-shadow:140px 60px #d8cfee,330px 140px #8e86ad,610px 40px #d8cfee,820px 180px #8e86ad,1010px 90px #d8cfee,1190px 30px #8e86ad,1300px 220px #d8cfee,1480px 330px #8e86ad,1760px 380px #d8cfee,1860px 120px #8e86ad,900px 320px #8e86ad,700px 260px #d8cfee,1100px 400px #8e86ad,250px 330px #8e86ad}
+.moon{position:absolute;left:1560px;top:64px;width:192px;height:192px}
+.moon::before{content:"";position:absolute;inset:-70px;background:radial-gradient(circle,rgb(242 230 194/.18),transparent 62%)}
+.castle{position:absolute;left:1250px;top:330px;width:560px;height:320px}
+.bat{position:absolute;left:0;top:0;translate:-300px 0;width:54px;height:30px;overflow:hidden;z-index:1;fill:#2a2342}
+.bat .ic{width:108px;height:30px}
+.ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--slab);box-shadow:0 -6px 0 #5a5476}
+.ground p{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;white-space:nowrap;font:16px var(--fh);color:var(--dim)}
+.peds{position:absolute;left:112px;bottom:120px;display:grid;grid-template-columns:repeat(8,150px);gap:22px;z-index:2}
+.ped{position:relative;height:150px;background:linear-gradient(#4a4560 0 18px,#35314a 18px 100%);box-shadow:inset 0 -6px 0 #262236,inset 6px 0 0 #3d3856,inset -6px 0 0 #2a2640;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;box-sizing:border-box}
+.ped::before{content:"";position:absolute;left:-10px;right:-10px;top:-10px;height:16px;background:#5a5476;box-shadow:inset 0 -4px 0 #3d3856}
+.ped p{font-size:21px;color:var(--lt);text-align:center;line-height:1.05}
+.rel{position:absolute;left:35px;top:-118px;width:80px;height:80px}
+.ped.m::after{content:"";position:absolute;left:-30px;top:-150px;width:210px;height:170px;background:radial-gradient(circle,rgb(255 107 44/.35),transparent 65%);z-index:-1}
+.brk{position:absolute;left:112px;bottom:430px;display:grid;grid-template-columns:150px 1176px;gap:22px;font-size:28px;color:var(--dim);z-index:2}
+.brk .ln{height:18px;border:6px solid var(--dim);border-top:0;transform-origin:left;margin-top:12px}
+.brk div:first-child{color:var(--fire)}
+.brk div:first-child .ln{border-color:var(--fire)}
+
+/* sala 1: pasillo con 7 puertas */
+#t1 h2{font-size:104px;text-align:center;margin-top:30px}
+.hall{position:relative;height:420px;margin-top:6px}
+.hall .floor{top:372px}
+.doors{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dr{display:flex;flex-direction:column;align-items:center}
+.sign{height:62px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:22px;line-height:1.05;color:var(--dim);margin-bottom:14px}
+.dr.cur .sign{color:var(--flame)}
+.arch{--a:polygon(0 44px,8px 44px,8px 28px,18px 28px,18px 16px,32px 16px,32px 8px,48px 8px,48px 0,92px 0,92px 8px,108px 8px,108px 16px,122px 16px,122px 28px,132px 28px,132px 44px,140px 44px,140px 100%,0 100%);width:140px;height:220px;padding:10px 10px 0;box-sizing:border-box;background:#4a4560;clip-path:var(--a)}
+.door{height:100%;clip-path:polygon(0 36px,8px 36px,8px 20px,18px 20px,18px 10px,34px 10px,34px 2px,86px 2px,86px 10px,102px 10px,102px 20px,112px 20px,112px 36px,120px 36px,120px 100%,0 100%);background:linear-gradient(transparent 30%,#14121c 30% 34%,transparent 34% 70%,#14121c 70% 74%,transparent 74%),repeating-linear-gradient(90deg,var(--wood) 0 26px,var(--wood2) 26px 30px);display:grid;place-items:start center;padding-top:56px;box-sizing:border-box;font:18px var(--fh);color:var(--flame)}
+.door.f1{background:linear-gradient(90deg,transparent 50%,#0a0810 50%),linear-gradient(transparent 30%,#14121c 30% 34%,transparent 34% 70%,#14121c 70% 74%,transparent 74%),repeating-linear-gradient(90deg,var(--wood) 0 26px,var(--wood2) 26px 30px)}
+.door.f2{background:radial-gradient(ellipse 60% 50% at 50% 75%,rgb(255 120 50/.6),#0a0810 80%);color:var(--flame)}
+.talk{display:flex;gap:44px;align-items:flex-start;position:absolute;left:112px;right:112px;bottom:64px;padding:34px 48px 38px}
+.por{flex:none;width:180px;height:180px;background:radial-gradient(circle at 50% 38%,#6a4630,#231a2c 75%);overflow:hidden;box-shadow:0 0 0 4px #07060c,0 0 0 8px var(--gold)}
+.face{display:block;width:180px;height:180px;background:var(--sheet) no-repeat;background-size:2784px 3360px;background-position:-84px -1698px;image-rendering:pixelated}
+.who{font:40px/1 var(--fg);color:var(--gold);margin-bottom:14px}
+.q{font-size:46px;line-height:1.3;font-weight:500}
+.hint{font-size:30px;color:var(--dim);margin-top:14px}
+.nx{position:absolute;right:40px;bottom:26px}
+.nx .ic{width:36px;height:20px;fill:var(--gold)}
+
+/* sala 2: el viaje */
+.trip{position:relative;display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr));gap:60px;margin-top:22px;padding-top:70px;padding-bottom:48px}
+.trip .floor{bottom:0}
+.trip::before{content:"";position:absolute;left:85px;right:150px;top:40px;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 12px,transparent 12px 24px)}
+.node{padding:24px 16px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:0}
+.node .ic{width:64px;height:64px}
+.node h3{font:20px var(--fh);color:var(--lt)}
+.node p{font-size:26px;color:var(--dim)}
+.node.on h3{color:var(--flame)}
+.node.on p{color:var(--lt)}
+.pk{position:absolute;left:0;top:0;width:48px;height:48px;z-index:4}
+.pk .pky{position:absolute;inset:0}
+.pk .ic{position:absolute;inset:0;width:48px;height:48px}
+.pk .ic+.ic{visibility:hidden}
+.pk.open .ic{visibility:hidden}
+.pk.open .ic+.ic{visibility:visible}
+.say{margin-top:30px;padding:22px 40px;font-size:34px;min-height:96px;box-sizing:border-box}
+.menu{position:relative;margin-top:24px;padding:22px 30px}
+.ss{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+.ss li{display:flex;gap:12px;align-items:flex-start;font-size:24px;color:var(--dim)}
+.ss li.on{color:var(--lt)}
+.bd{flex:none;width:36px;height:36px;display:grid;place-items:center;font:15px var(--fh);background:#2b2740;color:var(--dim);box-shadow:inset 2px 2px 0 #4a4560,inset -2px -2px 0 #110f1a}
+.ss li.on .bd{background:#2a1d10;color:var(--flame);box-shadow:inset 0 0 0 2px var(--gold)}
+.row{display:flex;gap:36px;align-items:center;margin-top:auto}
+.pbtn{font:15px var(--fh);padding:0 22px;min-height:56px;display:flex;gap:12px;align-items:center;cursor:pointer;flex:none}
+.pbtn .ic{width:12px;height:21px;color:var(--gold)}
+.pbtn:hover{background:#221e33}
+.msg{flex:1;display:flex;gap:24px;align-items:center;padding:20px 34px 20px 28px;font-size:30px;font-weight:600;color:var(--wax)}
+.msg .ic{flex:none;width:28px;height:40px}
+
+/* sala 6: el loop */
+.lp{display:grid;grid-template-columns:600px minmax(0,1fr);gap:64px;margin-top:26px}
+.rules{padding:26px 30px 28px}
+.lab{font:40px/1 var(--fg);margin-bottom:18px;color:var(--gold)}
+.brakes{list-style:none;display:grid;gap:22px}
+.brakes li{display:flex;gap:18px;align-items:flex-start}
+.brakes .bd{background:#2a1418;color:var(--blood);box-shadow:inset 0 0 0 2px #6b1d2b}
+.brakes b{display:block;font-size:30px;font-weight:600}
+.brakes div span{display:block;font-size:24px;color:var(--dim);margin-top:4px}
+.note{font-size:20px;color:var(--dim);margin-top:18px}
+.stat{display:flex;gap:40px;align-items:center;padding:20px 30px}
+.sl{font-size:24px;color:var(--dim)}
+.sv{font:36px/1.2 var(--fh);margin-top:8px;color:var(--oldhi)}
+.sv.o{color:var(--coin)}
+.stat .pbtn{margin-left:auto}
+.bars{display:flex;gap:12px;align-items:flex-end;height:210px;margin-top:40px}
+/* cada bloque es una moneda: oro las 4 vueltas que pagas si frenas, gastadas las que siguen */
+.bar{flex:1;display:flex;flex-direction:column-reverse;gap:2px;padding:0 3px}
+.bar i{height:12px;background:var(--old);box-shadow:inset 0 3px 0 var(--oldhi),inset 0 -3px 0 var(--oldlo),inset 3px 0 0 var(--oldlo),inset -3px 0 0 var(--oldlo)}
+.bar.a i{background:var(--coin);box-shadow:inset 0 3px 0 var(--coinhi),inset 0 -3px 0 var(--coinlo),inset 3px 0 0 var(--coinlo),inset -3px 0 0 var(--coinlo)}
+/* el freno es una reja de hierro */
+.cut{flex:none;width:18px;align-self:stretch;position:relative;background:repeating-linear-gradient(transparent 0 30px,#6b6585 30px 34px),linear-gradient(90deg,#6b6585 0 4px,transparent 4px 7px,#6b6585 7px 11px,transparent 11px 14px,#6b6585 14px 18px)}
+.cut span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:8px;font:14px var(--fh);color:var(--blood);white-space:nowrap}
+.bnum{display:flex;gap:12px;margin-top:10px;font:13px var(--fh);color:var(--dim)}
+.bnum span{flex:1;text-align:center}
+.bnum b{flex:none;width:18px}
+#loop .floor{top:830px}
+.aha{position:absolute;left:112px;right:112px;bottom:64px;display:flex;gap:26px;align-items:center;padding:24px 40px;font-size:31px;transform-origin:center}
+.aha .ic{width:48px;height:48px;flex:none}
+.item{position:absolute;left:0;top:0;width:64px;height:64px;opacity:0;z-index:4;color:var(--gold)}
+.item .ic{width:64px;height:64px}
+
+#wipe{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:repeat(12,1fr);pointer-events:none}
+#wipe i{background:#07060c;translate:-101% 0}
+#wipe i:nth-child(even){translate:101% 0}
+.tog{position:fixed;left:22px;bottom:22px;z-index:41;font:12px/1 var(--fh);padding:0 16px;min-height:44px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section id="cover" data-background-color="#0b0915">
+<div class="stars" aria-hidden="true"></div>
+<div class="moon" data-ic="luna" aria-hidden="true"></div>
+<div class="castle" data-ic="castillo" aria-hidden="true"></div>
+<div class="bat" aria-hidden="true"></div><div class="bat" aria-hidden="true"></div>
+<h1 id="ttl">Las piezas<br>del harness</h1>
+<p class="lead">¿Qué uso para qué?</p>
+<p class="start">Pulsa <span data-ic="play" data-cls="blink"></span> para empezar</p>
+<div class="brk" aria-hidden="true"><div><p>Piensa</p><div class="ln"></div></div><div><p>El harness: todo lo que le permite trabajar</p><div class="ln"></div></div></div>
+<div class="peds" id="peds" aria-hidden="true"></div>
+<div class="ground"><p>AI Fundamentals · Sesión 3</p></div>
+</section>
+
+<section id="t1" class="in" data-background-color="#0e0c18">
+<div class="hud" data-lv="1" data-have="1"><p class="lv">Sala 1 de 7</p></div>
+<h2>El harness</h2>
+<div class="hall" id="hall"><div class="doors" id="doors" data-cur="0"></div><div class="floor"></div></div>
+<div class="talk box">
+<div class="por"><span class="face"></span></div>
+<div><p class="who">Andrés</p><p class="q">Si el modelo es el mismo, ¿por qué en una herramienta me va mejor que en otra?</p><p class="hint">Piensa tu respuesta antes de seguir.</p></div>
+<span class="nx" data-ic="down" data-cls="blink"></span>
+</div>
+</section>
+
+<section id="viaje" class="in" data-background-color="#0e0c18">
+<div class="hud" data-lv="2" data-have="3"><p class="lv">Sala 2 de 7 · Herramientas y MCP</p></div>
+<h2>Le preguntas por tu día, y la pregunta hace este viaje</h2>
+<div class="trip">
+<div class="hc"></div>
+<div class="node box" data-ic="modelo"><h3>Modelo</h3><p>Decide qué necesita</p></div>
+<div class="node box" data-ic="caja"><h3>Harness</h3><p>Revisa el permiso y ejecuta</p></div>
+<div class="node box" data-ic="mcp"><h3>MCP</h3><p>Habla el idioma del sistema</p></div>
+<div class="node box" data-ic="cal"><h3>Calendario</h3><p>Tiene los datos</p></div>
+<div class="pk" id="pk" aria-hidden="true"></div>
+<div class="floor"></div>
+</div>
+<p class="say box" id="vj" aria-live="off">“Mañana tienes 3 reuniones: a las 9, a las 11 y a las 3.”</p>
+<div class="menu box">
+<ol class="ss">
+<li><span class="bd">1</span>El modelo no ve tu calendario: pide verlo.</li>
+<li><span class="bd">2</span>El harness revisa si tiene permiso y hace la llamada.</li>
+<li><span class="bd">3</span>El MCP la traduce a lo que entiende el calendario.</li>
+<li><span class="bd">4</span>El calendario devuelve las reuniones.</li>
+<li><span class="bd">5</span>El modelo las lee y te responde.</li>
+</ol>
+</div>
+<div class="row"><button class="pbtn box" type="button" data-play="viaje"><span data-ic="play"></span>Ver otra vez</button><p class="msg box" data-ic="vela">El modelo nunca toca tu calendario. Escribe un pedido, y el harness lo ejecuta con tus permisos.</p></div>
+</section>
+
+<section id="loop" class="in" data-background-color="#0e0c18">
+<div class="hud" data-lv="6" data-have="7"><p class="lv">Sala 6 de 7 · Loops</p></div>
+<h2>Un loop sin freno es una tragamonedas que juega sola</h2>
+<div class="lp">
+<div>
+<div class="rules box">
+<p class="lab">Los tres frenos</p>
+<ol class="brakes">
+<li><span class="bd">1</span><div><b>Cómo sabe que terminó</b><span>Algo que se pueda comprobar: “las 40 filas tienen categoría”. No “hasta que quede bien”.</span></div></li>
+<li><span class="bd">2</span><div><b>Cuántas vueltas como máximo</b><span>“Si en 5 intentos no sale, para y cuéntame qué encontraste.”</span></div></li>
+<li><span class="bd">3</span><div><b>Qué no puede hacer solo</b><span>Enviar, pagar, borrar o publicar: ahí para y te pregunta.</span></div></li>
+</ol>
+</div>
+<p class="note">Modelo ilustrativo de la sesión 2: 40K fijos y 3K más por llamada, 4 llamadas por vuelta, sin caché. Tokens en total, en miles.</p>
+</div>
+<div>
+<div class="stat box">
+<div><p class="sl">Para en la vuelta 4</p><p class="sv o" id="lp-a">1.048K</p></div>
+<div><p class="sl">Sigue hasta la 12</p><p class="sv" id="lp-b">5.448K</p></div>
+<button class="pbtn box" type="button" data-play="loop"><span data-ic="play"></span>Ver otra vez</button>
+</div>
+<div class="bars" id="bars" role="img" aria-label="Doce vueltas de un loop. Cada vuelta gasta más tokens que la anterior, de 190 mil en la primera a 718 mil en la última."></div>
+<div class="bnum" id="bnum" aria-hidden="true"></div>
+</div>
+</div>
+<div class="floor"></div>
+<div class="aha box" id="aha"><span data-ic="star"></span><p>Sí, si sabe cuándo parar: una forma de comprobar que terminó, un máximo de vueltas y lo que no puede hacer sin ti.</p></div>
+<div class="item" id="item" data-ic="loops" aria-hidden="true"></div>
+</section>
+
+</div></div>
+<div id="wipe" aria-hidden="true"></div>
+<button class="tog box" id="tf" type="button">Texto: píxel</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js" integrity="sha384-GmftLCwWz/avCuDElCfP/a0D1/vIIAEkE4dY7Lde+s0kpI7KEoclwdce+QxC1h7U" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.3.6/dist/bundles/anime.umd.min.js" integrity="sha384-9vRST44Fn73oHT4VDpAsh2IzE6BPaA1LyOdc29rnK4IUXjSEqX9Gne96OC1Bmtlb" crossorigin="anonymous"></script>
+<script>
+{
+const A = window.anime;
+// en las vistas previas del presentador (?receiver) todo queda quieto: menos trabajo para el computador mientras presentas
+const motion = !!A && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/receiver/.test(location.search);
+const $ = id => document.getElementById(id);
+const fmtK = n => Math.round(n).toLocaleString('es-CO') + 'K';
+
+// Dibujos originales en píxeles. # = color del texto; o papel, a fuego, y llama, e brasa, g oro, k tinta, m luna, w luna sombra, i hierro, n noche
+const ART = {
+  down: ['#######', '.#####.', '..###..', '...#...'],
+  play: ['#...', '##..', '###.', '####', '###.', '##..', '#...'],
+  polvo1: ['.........', '.........', '.........', '...#.#...', '..#####..'],
+  polvo2: ['.........', '..#...#..', '.##.#.##.', '#.......#', '.........'],
+  polvo3: ['.#.....#.', '#.......#', '.........', '.........', '.........'],
+  brillo1: ['.........', '.........', '.........', '....#....', '...###...', '....#....', '.........', '.........', '.........'],
+  brillo2: ['.........', '....#....', '....#....', '....#....', '.#######.', '....#....', '....#....', '....#....', '.........'],
+  brillo3: ['.........', '.........', '..#...#..', '....#....', '...###...', '....#....', '..#...#..', '.........', '.........'],
+  brillo4: ['....#....', '.........', '.........', '.........', '#.......#', '.........', '.........', '.........', '....#....'],
+  // llama: tres cuadros de 7x10 lado a lado
+  llama: ['...a.........a....a....', '...a........aa....aa...', '..aa.......aaa....aaa..', '..aya......ayaa..aaya..', '.aayaa....aayya..ayyaa.', '.ayyya....ayyya..ayyya.', '.ayyya...aayyyaa.ayyya.', 'aayyyaa...ayyya.aayyyaa', '.aeyea....aeyea..aeyea.', '..eee......eee....eee..'].map(r => r.slice(0, 7) + r.slice(8, 15) + r.slice(16, 23)),
+  soporte: ['iiiiiii', '.iiiii.', '..iii..', '...i...', '...i...', '..iii..'],
+  // murciélago: dos cuadros de 9x5 lado a lado
+  murcielago: ['#.......#.........', '##.....##...###...', '.###.###..#######.', '...###...##.###.##', '....#....#.......#'],
+  luna: ['.....mmmmmm.....', '...mmmmmmmmmm...', '..mmmmmmmmwwmm..', '.mmmmmmmmmwwmmm.', '.mmmwwmmmmmmmmm.', 'mmmmwwmmmmmmmmmm', 'mmmmmmmmmmmmmmmm', 'mmmmmmmmmmmwwmmm', 'mmmmmmmmmmmwwmmm', 'mmmmmmmmmmmmmmmm', 'mmmwwwmmmmmmmmmm', '.mmwwwmmmmmmmmm.', '.mmmmmmmmmmwmmm.', '..mmmmmmmmmmmm..', '...mmmmmmmmmm...', '.....mmmmmm.....'],
+  vela: ['...a...', '..aya..', '..aya..', '...e...', '..ooo..', '..ooo..', '..ooo..', '..ooo..', '.iiiii.', 'iiiiiii'],
+  apagada: ['.......', '.......', '.......', '...i...', '..www..', '..www..', '..www..', '..www..', '.iiiii.', 'iiiiiii'],
+  nota: ['....kk.', '....kyk', '....k.k', '....k..', '....k..', '.kkkk..', 'kyyyk..', 'kyyk...', '.kk....'],
+  craneo: ['.kkkkkk.', 'kwwwwwwk', 'kwkwwkwk', 'kwkwwkwk', 'kwwwwwwk', '.kwkkwk.', '..kwwk..', '..kkkk..'],
+  telarana: ['u.......u.......', '.u......u......t', '..u....uu....tt.', '...u..u..u.tt...', '....uu....t.....', 'uuuuuuuuuut.....', '....u.u..t.u....', '...u..u.t...u...', '..u...ut.....u..', '.u....t.......u.', 'u....t.........u', '....t...........', '...t............', '..t.............', '.t..............', 't...............'],
+  rayo: ['....c.c.....', '..cbbbbbc...', '.cbbooobbc.c', 'cbboooooobbc', '.cbbooobbc.c', '..cbbbbbc...', '....c.c.....'],
+  rayo2: ['...c...c....', 'c.cbbbbbc...', '.cbbooobbc..', 'cbboooooobbc', '.cbbooobbc..', 'c.cbbbbbc...', '...c...c....'],
+  globo: ['.##########.', '#oooooooooo#', '#oooaaaaooo#', '#ooaaooaaoo#', '#ooooooaaoo#', '#oooooaaooo#', '#ooooaaoooo#', '#oooooooooo#', '#ooooaaoooo#', '.###o######.', '...#o#......', '...##.......']
+};
+// Íconos de 16x16 generados con formas simples: cada capa tiene un material (rampa luz/base/sombra),
+// se sombrea sola (luz arriba-izquierda, sombra abajo-derecha) y lleva contorno oscuro.
+const RAMP = {gold: 'hgd', iron: 'uti', fire: 'yae', crys: 'cbv', red: 'sr1', wood: 'xf2', paper: 'opq'};
+const disc = (cx, cy, r) => (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r;
+const rect = (x0, y0, x1, y1) => (x, y) => x >= x0 && x < x1 + 1 && y >= y0 && y < y1 + 1;
+const seg = (x0, y0, x1, y1, w) => (x, y) => {
+  const dx = x1 - x0, dy = y1 - y0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - x0 - t * dx, y - y0 - t * dy) <= w / 2;
+};
+const poly = pts => (x, y) => {
+  let c = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+};
+const or = (...f) => (x, y) => f.some(g => g(x, y));
+const and = (...f) => (x, y) => f.every(g => g(x, y));
+const not = (a, b) => (x, y) => a(x, y) && !b(x, y);
+const ang = (lo, hi) => (x, y) => { const a = Math.atan2(y - 8, x - 8) * 180 / Math.PI; return a > lo && a < hi; };
+const ICON = (layers, details = []) => {
+  const N = 16, g = Array.from({length: N}, () => Array(N).fill(null));
+  layers.forEach(([mat, test], id) => { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (test(x + 0.5, y + 0.5)) g[y][x] = {mat, id}; });
+  const rows = g.map((row, y) => row.map((c, x) => {
+    if (!c) return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => g[y + dy]?.[x + dx]) ? 'k' : '.';
+    const same = (dx, dy) => g[y + dy]?.[x + dx]?.id === c.id, R = RAMP[c.mat];
+    return !same(0, -1) || !same(-1, 0) ? R[0] : !same(0, 1) || !same(1, 0) ? R[2] : R[1];
+  }));
+  details.forEach(([x, y, ch]) => { rows[y][x] = ch; });
+  return rows.map(r => r.join(''));
+};
+const star = (() => { const p = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 3.1 : 7.4, a = (-90 + i * 36) * Math.PI / 180; p.push([8 + r * Math.cos(a), 8.6 + r * Math.sin(a)]); } return p; })();
+const ICONS = {
+  // Modelo: una esfera de fuego que piensa, sobre una base de oro
+  modelo: ICON([['gold', or(rect(4, 12, 11, 12), rect(3, 13, 12, 14))], ['fire', disc(8, 7, 5.6)]], [[5, 4, 'o'], [6, 4, 'o'], [5, 5, 'o']]),
+  // Herramientas: martillo y llave cruzados
+  herr: ICON([['wood', seg(5, 5, 13.2, 13.2, 2.3)], ['iron', seg(1.9, 7.1, 7.1, 1.9, 3.4)], ['iron', or(seg(12, 4, 4.4, 11.6, 2.3), not(disc(12.2, 3.8, 2.9), disc(14, 2, 1.6)), disc(3.8, 12.2, 2.3))]]),
+  // MCP: un conector con patas de oro y cable
+  mcp: ICON([['crys', seg(7.5, 11, 7.5, 14.8, 2.3)], ['gold', or(rect(5, 1, 6, 4), rect(9, 1, 10, 4))], ['iron', or(rect(3, 4, 12, 9), rect(4, 10, 11, 10), rect(5, 11, 10, 11))]], [[7, 6, 'k'], [8, 6, 'k'], [7, 7, 'k'], [8, 7, 'k']]),
+  // Skills: libro de hechizos rojo con emblema y cierre de oro
+  skills: ICON([['red', rect(3, 1, 11, 14)], ['paper', rect(12, 2, 13, 13)], ['gold', poly([[7.5, 4], [10, 7.5], [7.5, 11], [5, 7.5]])], ['gold', rect(11, 7, 13, 8)]]),
+  // Permisos: llave de oro
+  perm: ICON([['gold', or(not(disc(5, 5, 3.8), disc(5, 5, 1.5)), seg(7.3, 7.3, 13.2, 13.2, 2.3), seg(11.4, 11.4, 13.6, 9.2, 1.9), seg(12.9, 12.9, 14.8, 11, 1.9))]]),
+  // Hooks: gancho de hierro
+  hooks: ICON([['iron', or(not(disc(10, 2.8, 2.3), disc(10, 2.8, 0.9)), seg(10, 4.6, 10, 10, 2.3), and(not(disc(6.8, 10, 3.7), disc(6.8, 10, 1.4)), (x, y) => y >= 10), seg(3.6, 10.2, 3.6, 7.4, 2.1), seg(3.6, 7.4, 5.1, 8.9, 1.7))]]),
+  // Subagentes: dos figuras, una detrás de la otra
+  sub: ICON([['iron', or(disc(11.4, 4.6, 2.4), and(disc(11.4, 12.4, 4.4), rect(7, 7, 15, 14)))], ['crys', or(disc(5.8, 6.2, 2.8), and(disc(5.8, 14.6, 5.2), rect(1, 9, 11, 14)))]]),
+  // Loops: dos flechas de oro en círculo
+  loops: ICON([['gold', and(not(disc(7.6, 8.6, 6.1), disc(7.6, 8.6, 3.3)), (x, y) => { const a = Math.atan2(y - 8.6, x - 7.6) * 180 / Math.PI; return !(a > -84 && a < 12); })], ['gold', poly([[8.3, 0.6], [8.3, 7.4], [13.4, 4]])]]),
+  // Harness: cofre de madera con bandas y cerradura de oro
+  caja: ICON([['wood', or(rect(1, 7, 14, 14), and(rect(1, 3, 14, 6), disc(7.5, 10, 8.4)))], ['iron', rect(1, 7, 14, 7)], ['gold', or(rect(3, 3, 4, 14), rect(11, 3, 12, 14))], ['gold', rect(7, 6, 8, 9)]], [[7, 8, 'k'], [8, 8, 'k']]),
+  // Calendario: hoja de pergamino con encabezado rojo y el día de mañana encendido
+  cal: ICON([['paper', rect(2, 3, 13, 14)], ['red', rect(2, 3, 13, 5)], ['iron', or(rect(4, 1, 5, 4), rect(10, 1, 11, 4))]], [[4, 8, 'q'], [5, 8, 'q'], [7, 8, 'q'], [8, 8, 'q'], [10, 8, 'q'], [11, 8, 'q'], [4, 11, 'q'], [5, 11, 'q'], [7, 11, 'q'], [8, 11, 'q'], [10, 11, 'a'], [11, 11, 'a']]),
+  // Sobre cerrado con sello rojo, y abierto con la carta asomando
+  sobre: ICON([['paper', rect(1, 4, 14, 12)]], [[2, 5, 'q'], [3, 6, 'q'], [4, 7, 'q'], [5, 8, 'q'], [6, 9, 'q'], [13, 5, 'q'], [12, 6, 'q'], [11, 7, 'q'], [10, 8, 'q'], [9, 9, 'q'], [7, 9, 'r'], [8, 9, 'r'], [7, 10, 'r'], [8, 10, 'r']]),
+  abierto: ICON([['paper', poly([[1, 7], [15, 7], [8, 1.5]])], ['paper', rect(3, 2, 12, 9)], ['paper', rect(1, 8, 14, 13)]], [[5, 4, 'q'], [6, 4, 'q'], [7, 4, 'q'], [8, 4, 'q'], [9, 4, 'q'], [10, 4, 'q'], [5, 6, 'q'], [6, 6, 'q'], [7, 6, 'q'], [8, 6, 'q'], [2, 9, 'q'], [3, 10, 'q'], [13, 9, 'q'], [12, 10, 'q']]),
+  // Aha: estrella de oro
+  star: ICON([['gold', poly(star)]], [[6, 6, 'o'], [7, 5, 'o']])
+};
+Object.assign(ART, ICONS);
+// castillo de 56x32 hecho con rectángulos: muralla, tres torres, aguja, ventanas encendidas y roca
+ART.castillo = (() => {
+  const W = 56, H = 32, g = Array.from({length: H}, () => Array(W).fill('.'));
+  const box = (x0, y0, x1, y1, c = 'n') => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = c; };
+  box(4, 17, 51, 24); for (let x = 4; x <= 51; x += 3) box(x, 16, x, 16);
+  box(7, 9, 15, 24); for (let x = 7; x <= 15; x += 2) box(x, 8, x, 8);
+  box(24, 5, 33, 24); [[28, 0, 29, 0], [27, 1, 30, 2], [26, 3, 31, 4]].forEach(r => box(...r));
+  box(41, 10, 48, 24); for (let x = 41; x <= 48; x += 2) box(x, 9, x, 9);
+  for (let y = 25; y < H; y++) box(Math.max(0, 4 - (y - 24) * 2), y, Math.min(W - 1, 51 + (y - 24) * 2), y);
+  [[11, 12], [11, 13], [28, 8], [29, 8], [28, 9], [29, 9], [28, 14], [29, 14], [44, 14], [44, 15], [19, 20], [37, 20]].forEach(([x, y]) => { g[y][x] = 'a'; });
+  return g.map(r => r.join(''));
+})();
+// un rectángulo por tramo de píxeles iguales en cada fila (no uno por píxel): menos nodos, menos trabajo al pintar
+const px = (k, cls = '') => {
+  const r = ART[k];
+  const runs = r.map((row, y) => row.replace(/(.)\1*/g, (m, c, x) => c === '.' ? '' : `<rect x="${x}" y="${y}" width="${m.length + 0.02}" height="1.02"${c === '#' ? '' : ` class="c-${c}"`}/>`)).join('');
+  return `<svg class="ic ${cls}" viewBox="0 0 ${r[0].length} ${r.length}" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${runs}</svg>`;
+};
+const PIECES = [['modelo', 'Modelo'], ['herr', 'Herramientas'], ['mcp', 'MCP'], ['skills', 'Skills'], ['perm', 'Permisos'], ['hooks', 'Hooks'], ['sub', 'Subagentes'], ['loops', 'Loops']];
+const LEVELS = ['El harness', 'Herramientas y MCP', 'Skills', 'Permisos y hooks', 'Subagentes', 'Loops y workflows', 'El mapa'];
+
+$('peds').innerHTML = PIECES.map(([k, t], i) => `<div class="ped${i ? '' : ' m'}"><span class="rel">${px(k)}</span><p>${t}</p></div>`).join('');
+const cur = +$('doors').dataset.cur;
+$('doors').innerHTML = LEVELS.map((t, i) => `<div class="dr${i === cur ? ' cur' : ''}"><p class="sign">${t}</p><div class="arch"><div class="door">${i + 1}</div></div></div>`).join('');
+$('pk').innerHTML = '<span class="pky">' + px('sobre') + px('abierto') + '</span>';
+document.querySelectorAll('[data-ic]').forEach(e => e.insertAdjacentHTML('afterbegin', px(e.dataset.ic, e.dataset.cls || '')));
+document.querySelectorAll('.bat').forEach(b => { b.innerHTML = px('murcielago'); });
+// antorchas en los márgenes de cada sala y entre puertas
+const torch = (parent, x, y) => parent.insertAdjacentHTML('beforeend', `<div class="torch" style="left:${x}px;top:${y}px" aria-hidden="true"><div class="fl">${px('llama')}</div><div class="sc">${px('soporte')}</div></div>`);
+['viaje', 'loop'].forEach(id => { torch($(id), 34, 300); torch($(id), 1838, 300); });
+const hall = $('hall'), cols = hall.offsetWidth || 1696;
+[1, 3, 5].forEach(i => torch(hall, (1696 / 7) * (i + 1) - 24, 120));
+document.querySelectorAll('.hud').forEach(h => {
+  const lv = +h.dataset.lv, have = +h.dataset.have;
+  h.insertAdjacentHTML('beforeend',
+    `<div class="lvb" role="img" aria-label="Sala ${lv} de 7">${Array.from({length: 7}, (_, i) => `<i class="${i < lv - 1 ? 'd' : i === lv - 1 ? 'c' : ''}">${px(i < lv ? 'vela' : 'apagada')}</i>`).join('')}</div>` +
+    `<div class="inv" role="img" aria-label="${have} de 8 piezas">${PIECES.map(([k], i) => `<span class="slot${i < have ? ' got' : ''}${i ? '' : ' m'}">${px(k)}</span>`).join('')}<span class="n">${have}/8</span></div>`);
+});
+
+// El personaje: fila del sprite por dirección, columna 2 = quieto; escala entera por slide
+const ROW = {down: 0, up: 1, right: 2, left: 3};               // filas de caminar
+const IDLE = {down: 0, fr: 1, right: 2, up: 4, left: 6, fl: 7};  // columnas de la fila 4 (quieto)
+const ACT = {celebrar: 5, caer: 6, saludar: 7};
+const HERO = {cover: [5, s => s], t1: [3, () => hall], viaje: [3, s => s.querySelector('.trip')], loop: [3, s => s]};
+for (const id in HERO) HERO[id][1]($(id)).insertAdjacentHTML('beforeend', `<div class="hero" aria-hidden="true" style="--k:${HERO[id][0]}"><i class="spr"></i></div>`);
+const kOf = h => +h.style.getPropertyValue('--k');
+const look = (h, dir) => { h.style.setProperty('--r', 4); h.style.setProperty('--c', IDLE[dir]); };
+const pose = (h, r, c) => { h.style.setProperty('--r', r); h.style.setProperty('--c', c); };
+const place = (h, cx, foot) => { const k = kOf(h); h.style.left = (cx - 29 * k) + 'px'; h.style.top = (foot - 70 * k) + 'px'; };
+const reset = (h, dir) => {
+  h._x = 0; h.firstChild.classList.remove('walk'); look(h, dir);
+  h.querySelectorAll('.fx').forEach(e => e.remove());
+  h.style.translate = '0px 0px'; h.style.scale = 1; h.style.opacity = 1; h.firstChild.style.translate = '0px 0px';
+};
+
+// Modelo ilustrativo de la sesión 2: 40K fijos + 3K por llamada, 4 llamadas por vuelta
+const rounds = Array.from({length: 12}, (_, r) => [1, 2, 3, 4].reduce((s, c) => s + 40 + 3 * (4 * r + c), 0));
+const upTo = n => rounds.slice(0, n).reduce((a, b) => a + b, 0);
+console.assert(upTo(4) === 1048 && upTo(12) === 5448, 'loop: los totales no cuadran con el modelo');
+$('bars').innerHTML = rounds.map((v, k) => `<div class="bar${k < 4 ? ' a' : ''}">${'<i></i>'.repeat(Math.round(v / rounds[11] * 16))}</div>${k === 3 ? '<b class="cut"><span>Freno</span></b>' : ''}`).join('');
+$('bnum').innerHTML = rounds.map((_, k) => `<span>${k + 1}</span>${k === 3 ? '<b></b>' : ''}`).join('');
+
+const says = ['“Necesito ver el calendario de mañana.”', 'Permiso: puede leer. Llamada: calendario, listar eventos, mañana', 'Traducido al formato que entiende el calendario', '3 eventos: 9:00, 11:00 y 15:00', '“Mañana tienes 3 reuniones: a las 9, a las 11 y a las 3.”'];
+
+const wipe = $('wipe');
+wipe.innerHTML = '<i></i>'.repeat(12);
+const bands = [...wipe.children];
+
+let timers = [], loops = [];
+const later = (f, t) => timers.push(setTimeout(f, t));
+// Todo el movimiento usa la API de animación del navegador (Web Animations): no se congela.
+// run() anima y, al terminar, deja escrito el valor final en el estilo.
+const run = (el, kf, o) => {
+  const a = el.animate(kf, {fill: 'both', ...o});
+  a.finished.then(() => { try { a.commitStyles(); } catch (e) { /* elemento oculto: no hace falta guardar */ } a.cancel(); }).catch(() => {});
+  return a;
+};
+const T = (x, y = 0) => `${x}px ${y}px`;
+// Máquina de escribir: guarda el HTML original para poder repetir, lo parte en letras y las muestra una a una con temporizadores
+const type = (el, txt, start = 0, speed = 24) => {
+  if (txt != null) el.textContent = txt;
+  else el.innerHTML = el.dataset.h ??= el.innerHTML;
+  if (!motion) return 0;
+  const {chars} = A.splitText(el, {chars: true});
+  chars.forEach((c, i) => { c.style.opacity = 0; later(() => { c.style.opacity = ''; }, start + i * speed); });
+  return start + chars.length * speed;
+};
+// el contador sube en 6 saltos con su propio reloj
+const count = (el, from, to) => { for (let i = 1; i <= 6; i++) later(() => { el.textContent = fmtK(from + (to - from) * i / 6); }, i * 60); };
+const show1 = (el, t) => later(() => { el.style.opacity = 1; }, t);
+// Efecto cuadro por cuadro: pone un dibujo, lo cambia cada ms y lo quita al final
+const fx = (parent, frames, box, ms = 90, cls = '') => {
+  const e = document.createElement('div');
+  e.className = 'fx ' + cls;
+  Object.assign(e.style, box);
+  parent.append(e);
+  frames.forEach((f, i) => later(() => { e.innerHTML = px(f); }, i * ms));
+  later(() => e.remove(), frames.length * ms);
+};
+const puff = h => {
+  const k = kOf(h), w = 9 * k * 1.5 + 'px', ht = 5 * k * 1.5 + 'px', b = -k * 2 + 'px';
+  fx(h, ['polvo1', 'polvo2', 'polvo3'], {left: -k * 8 + 'px', bottom: b, width: w, height: ht});
+  fx(h, ['polvo1', 'polvo2', 'polvo3'], {right: -k * 8 + 'px', bottom: b, width: w, height: ht, transform: 'scaleX(-1)'});
+};
+const sparkle = (parent, box) => fx(parent, ['brillo1', 'brillo2', 'brillo3', 'brillo4'], box, 90, 'sp');
+// Caminar: anima la fila de la dirección (6 cuadros) y lo mueve a la velocidad del paso,
+// un píxel del dibujo por salto (steps); al llegar levanta polvo. Devuelve cuánto tarda.
+const walk = (h, from, to, dust = true) => {
+  const k = kOf(h), dur = Math.max(250, Math.abs(to - from) / (0.08 * k));
+  const dir = to > from ? 'right' : 'left';
+  pose(h, ROW[dir], 0);
+  h.firstChild.classList.add('walk');
+  run(h, [{translate: T(from)}, {translate: T(to)}], {duration: dur, easing: `steps(${Math.max(1, Math.round(Math.abs(to - from) / k))}, end)`});
+  later(() => { h.firstChild.classList.remove('walk'); look(h, dir); h._x = to; if (dust) puff(h); }, dur);
+  return dur;
+};
+// Secuencia cuadro por cuadro de una fila del sprite (celebrar, caer, saludar); devuelve cuándo termina
+const seq = (h, row, cols, ms = 110, start = 0) => { cols.forEach((c, i) => later(() => pose(h, row, c), start + i * ms)); return start + cols.length * ms; };
+
+const play = {
+  cover(s) {
+    const p = [...s.querySelectorAll('.ped')], ln = [...s.querySelectorAll('.brk .ln')], lb = [...s.querySelectorAll('.brk p')], h = s.querySelector(':scope > .hero');
+    const ground = s.querySelector('.ground');
+    reset(h, 'down');
+    place(h, 1690, ground.offsetTop);
+    if (!motion) return;
+    // murciélagos: cruzan el cielo en bucle mientras la portada esté en pantalla
+    s.querySelectorAll('.bat').forEach((b, i) => loops.push(b.animate([{translate: T(2000, 160 + i * 120)}, {translate: T(1300, 220 + i * 120)}, {translate: T(600, 140 + i * 90)}, {translate: T(-120, 200 + i * 60)}], {duration: 9000 + i * 2500, delay: 1500 + i * 3200, iterations: Infinity, fill: 'both'})));
+    const end = type($('ttl'), null, 300, 55);
+    const rels = p.map(x => x.querySelector('.rel'));
+    rels.concat(lb).forEach(e => { e.style.opacity = 0; });
+    ln.forEach(e => { e.style.scale = '0 1'; });
+    h.style.translate = T(0, -1000); pose(h, ACT.caer, 0);
+    // las reliquias aparecen una a una sobre su pedestal, cada una con un destello
+    rels.forEach((r, i) => later(() => { r.style.opacity = 1; sparkle(p[i], {left: '20px', top: '-150px', width: '110px', height: '110px'}); }, end + 200 + i * 160));
+    const landed = end + 200 + 7 * 160 + 360;
+    // cae del cielo agitando los brazos, aterriza agachado con polvo, se levanta y saluda al público
+    later(() => {
+      run(h, [{translate: T(0, -1000)}, {translate: T(0)}], {duration: 660, easing: 'cubic-bezier(.55,0,1,.45)'});
+      seq(h, ACT.caer, [0, 1, 2, 3, 0, 1], 110);
+      later(() => puff(h), 660);
+      const up = seq(h, ACT.caer, [4, 5, 5, 6, 7], 110, 660);
+      const bye = seq(h, ACT.saludar, [0, 1, 2, 3, 4, 5, 6, 3, 4, 5, 6, 7], 110, up + 200);
+      later(() => look(h, 'down'), bye);
+    }, landed);
+    later(() => sparkle(p[0], {left: '20px', top: '-150px', width: '110px', height: '110px'}), landed + 1700);
+    lb.forEach((e, i) => show1(e, landed + 2000 + i * 500));
+    ln.forEach((e, i) => run(e, [{scale: '0 1'}, {scale: '1 1'}], {duration: 420, delay: landed + 2200 + i * 500}));
+  },
+  t1(s) {
+    const h = hall.querySelector('.hero'), dr = hall.querySelector('.dr.cur'), door = dr.querySelector('.door'), flr = hall.querySelector('.floor');
+    const d = s.querySelector('.talk'), hn = s.querySelector('.hint'), nx = s.querySelector('.nx');
+    const cx = dr.offsetLeft + dr.offsetWidth / 2;
+    reset(h, 'up');
+    place(h, cx, flr.offsetTop + 6);
+    door.classList.remove('f1', 'f2');
+    [d, hn, nx].forEach(e => { e.style.opacity = motion ? 0 : 1; });
+    if (!motion) { door.classList.add('f2'); return; }
+    // camina por el pasillo hasta la puerta 1, la mira, la puerta se abre en tres cuadros y él cuenta la pregunta
+    const w0 = walk(h, -(cx + 120), 0);
+    later(() => look(h, 'down'), w0);
+    const w = seq(h, ACT.saludar, [0, 1, 2, 3, 4, 5, 6, 7], 100, w0 + 150);
+    later(() => look(h, 'up'), w);
+    later(() => door.classList.add('f1'), w + 300);
+    later(() => { door.classList.remove('f1'); door.classList.add('f2'); sparkle(dr, {left: dr.offsetWidth / 2 - 60 + 'px', top: '60px', width: '120px', height: '120px'}); }, w + 420);
+    show1(d, w + 800);
+    const end = type(s.querySelector('.q'), null, w + 1200, 30);
+    show1(nx, end + 100);
+    show1(hn, end + 500);
+  },
+  viaje(s) {
+    const trip = s.querySelector('.trip'), hc = trip.querySelector('.hc'), h = trip.querySelector('.hero'), flr = trip.querySelector('.floor');
+    const nodes = [...s.querySelectorAll('.node')], st = [...s.querySelectorAll('.ss li')], v = $('vj'), pk = $('pk'), py = pk.firstChild;
+    const hx = hc.offsetLeft + hc.offsetWidth / 2;
+    reset(h, 'right');
+    place(h, hx, flr.offsetTop + 6);
+    // posiciones del sobre: 0 = el personaje, 1..4 = las cajas
+    const xs = [hx, ...nodes.map(n => n.offsetLeft + n.offsetWidth / 2)].map(x => x - pk.offsetWidth / 2);
+    const at = [1, 2, 3, 4, 1];
+    let px0 = xs[0];
+    const step = k => { nodes.forEach((x, i) => x.classList.toggle('on', i === at[k] - 1)); st[k].classList.add('on'); pk.classList.toggle('back', k === 4); type(v, says[k], 0, 22); };
+    st.forEach(x => x.classList.remove('on'));
+    pk.classList.remove('back', 'open');
+    py.style.translate = T(0);
+    if (!motion) { st.forEach(x => x.classList.add('on')); nodes.forEach((x, i) => x.classList.toggle('on', i === 0)); v.textContent = says[4]; pk.classList.add('back'); pk.style.translate = T(xs[0]); pk.style.opacity = 1; return; }
+    nodes.forEach(x => x.classList.remove('on'));
+    pk.style.translate = T(xs[0]); pk.style.opacity = 0;
+    v.textContent = '';
+    // el sobre salta de caja en caja (de lado parejo, en arco hacia arriba); al llegar se abre un instante
+    const hop = (to, long) => {
+      const dur = long ? 900 : 560;
+      run(pk, [{translate: T(px0)}, {translate: T(xs[to])}], {duration: dur, easing: 'ease-in-out'});
+      run(py, [{translate: T(0), easing: 'cubic-bezier(.2,.8,.4,1)'}, {translate: T(0, -36), easing: 'cubic-bezier(.6,0,.8,.2)'}, {translate: T(0)}], {duration: dur});
+      px0 = xs[to];
+      later(() => { pk.classList.add('open'); }, dur);
+      later(() => { pk.classList.remove('open'); }, dur + 360);
+    };
+    const w = walk(h, -(hx + 300), 0);
+    const t0 = w + 300;
+    later(() => { pk.style.opacity = 1; run(py, [{translate: T(0, 30)}, {translate: T(0)}], {duration: 300, easing: 'ease-out'}); type(v, 'Tú: “¿Qué tengo mañana?”', 0, 26); }, t0);
+    // ponytail: 2,6 s por paso para narrar en vivo; cambiar este número si se siente lento
+    at.forEach((n, k) => later(() => { hop(n, k === 4); later(() => step(k), k === 4 ? 940 : 600); }, t0 + 1800 + k * 2600));
+    later(() => {
+      hop(0, false);
+      later(() => { const t = seq(h, ACT.celebrar, [0, 1, 2, 3, 4, 5, 4, 5, 6, 7], 100); later(() => look(h, 'down'), t); sparkle(h, {left: '20%', top: '-70px', width: '60%', height: '90px'}); }, 600);
+    }, t0 + 1800 + 5 * 2600);
+  },
+  loop(s) {
+    const bars = [...s.querySelectorAll('.bar')], a = $('lp-a'), b = $('lp-b'), aha = $('aha'), cut = s.querySelector('.cut'), item = $('item');
+    const h = s.querySelector(':scope > .hero'), slot = s.querySelectorAll('.slot')[7], n = s.querySelector('.inv .n'), lv = s.querySelector('.hud .lv'), flr = s.querySelector(':scope > .floor');
+    const k = kOf(h), hx = 1640, foot = flr.offsetTop + 6;
+    const fin = () => { slot.classList.add('got'); n.textContent = '8/8'; };
+    reset(h, 'left');
+    place(h, hx, foot);
+    item.style.left = (hx - 32) + 'px'; item.style.top = (foot - 70 * k - 84) + 'px';
+    item.style.translate = T(0); item.style.scale = 1; item.style.opacity = 0; slot.style.scale = 1;
+    slot.classList.remove('got'); n.textContent = '7/8'; lv.textContent = lv.dataset.t ??= lv.textContent; lv.classList.remove('flash');
+    const blocks = bars.map(x => [...x.children]);
+    blocks.flat().concat(aha, cut).forEach(e => { e.style.opacity = motion ? 0 : 1; });
+    a.textContent = fmtK(upTo(4)); b.textContent = fmtK(upTo(12));
+    if (!motion) { fin(); return; }
+    walk(h, 1920 - hx + 160, 0);
+    a.textContent = b.textContent = '0K';
+    // cada vuelta apila sus monedas una a una y los totales suben
+    blocks.forEach((bl, j) => {
+      bl.forEach((c, i) => show1(c, 500 + j * 420 + i * 22));
+      later(() => { if (j < 4) count(a, upTo(j), upTo(j + 1)); count(b, upTo(j), upTo(j + 1)); }, 500 + j * 420);
+    });
+    show1(cut, 500 + 3 * 420 + 300);
+    later(() => { a.textContent = fmtK(upTo(4)); b.textContent = fmtK(upTo(12)); }, 500 + 12 * 420 + 100);
+    later(() => {
+      aha.style.opacity = 1;
+      const end = type(aha.querySelector('p'), null, 300, 14);
+      // recoge la pieza: mira al público, salta, la levanta con brillos y la pieza vuela al inventario
+      later(() => {
+        seq(h, ACT.celebrar, [0, 1, 2, 3, 4, 5, 4, 5], 100);
+        seq(h, ACT.celebrar, [6, 7], 120, 1700);
+        later(() => look(h, 'down'), 1940);
+        item.style.opacity = 1; run(item, [{translate: T(0, 30)}, {translate: T(0)}], {duration: 300, easing: 'ease-out'});
+        later(() => sparkle(s, {left: hx - 60 + 'px', top: foot - 70 * k - 110 + 'px', width: '120px', height: '120px'}), 300);
+        later(() => {
+          const dx = slot.offsetLeft + slot.offsetParent.offsetLeft + 22 - hx, dy = slot.offsetTop + slot.offsetParent.offsetTop + 22 - (foot - 70 * k - 52);
+          run(item, [{translate: T(0)}, {translate: T(dx, dy)}], {duration: 700, easing: 'ease-in-out'});
+          run(item, [{scale: 1}, {scale: 0.6}], {duration: 700, easing: 'ease-in-out'});
+          later(() => {
+            item.style.opacity = 0; fin();
+            run(slot, [{scale: 1.6}, {scale: 1}], {duration: 320, easing: 'ease-out'});
+            lv.textContent = '¡Obtuviste la pieza Loops!'; lv.classList.add('flash');
+            later(() => { lv.textContent = lv.dataset.t; lv.classList.remove('flash'); }, 2800);
+          }, 700);
+        }, 1100);
+      }, end + 300);
+    }, 500 + 12 * 420 + 400);
+  }
+};
+// Salidas especiales: en la sala 1 entra por la puerta (se aleja sin despegar los pies y se desvanece)
+const EXIT = {
+  t1(h) {
+    pose(h, ROW.up, 0); h.firstChild.classList.add('walk');
+    run(h, [{translate: T(h._x || 0)}, {translate: T(h._x || 0, -kOf(h) * 2)}], {duration: 600});
+    run(h, [{scale: 1}, {scale: 0.86}], {duration: 600});
+    run(h, [{opacity: 1}, {opacity: 0}], {duration: 200, delay: 420});
+  }
+};
+
+// Transición: franjas que se cierran desde los lados y se abren hacia el otro lado
+const side = i => (i % 2 ? 1 : -1);
+function coverIn() {
+  if (!motion) return;
+  bands.forEach((b, i) => run(b, [{translate: `${side(i) * 101}% 0`}, {translate: '0% 0'}], {duration: 300, delay: i * 16, easing: 'ease-in-out'}));
+}
+function coverOut() {
+  if (!motion) return;
+  bands.forEach((b, i) => run(b, [{translate: '0% 0'}, {translate: `${-side(i) * 101}% 0`}], {duration: 360, delay: 60 + i * 16, easing: 'ease-in-out'}));
+}
+function show(s, wiped) {
+  if (!s) return;
+  timers.forEach(clearTimeout); timers = [];
+  loops.forEach(a => a.cancel()); loops = [];
+  // corta los movimientos que quedaron andando en otras pantallas (no las animaciones de CSS como antorchas o el caminar)
+  document.getAnimations().forEach(a => { if (!(a instanceof CSSAnimation)) a.cancel(); });
+  if (wiped) coverOut();
+  const c = s.querySelector('.lvb .c');
+  if (motion && c) loops.push(c.animate([{opacity: 0}, {opacity: 1}], {duration: 200, iterations: 4, delay: 400, easing: 'steps(1, end)'}));
+  if (play[s.id]) play[s.id](s);
+}
+// Avanzar o retroceder: el personaje sale (caminando o por la puerta), las franjas tapan y cambia la pantalla
+let busy = false;
+function go(dir) {
+  if (busy) return;
+  const s = Reveal.getCurrentSlide(), h = s && s.querySelector('.hero');
+  const nav = () => dir > 0 ? Reveal.next() : Reveal.prev();
+  if (!motion || !h || (dir > 0 ? Reveal.isLastSlide() : Reveal.isFirstSlide())) return nav();
+  busy = true;
+  timers.forEach(clearTimeout); timers = [];
+  if (dir > 0 && EXIT[s.id]) EXIT[s.id](h); else walk(h, h._x || 0, (h._x || 0) + dir * 1600, false);
+  setTimeout(coverIn, 420);
+  setTimeout(() => { busy = false; nav(); }, 420 + 300 + 11 * 16 + 40);
+}
+
+document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
+  timers.forEach(clearTimeout); timers = []; play[b.dataset.play](b.closest('section'));
+}));
+$('tf').addEventListener('click', e => {
+  const p = document.body.classList.toggle('plain');
+  e.currentTarget.textContent = p ? 'Texto: normal' : 'Texto: píxel';
+});
+
+if (window.Reveal) {
+  const next = () => go(1), prev = () => go(-1);
+  Reveal.initialize({width: 1920, height: 1080, margin: 0.02, center: false, display: 'flex', hash: false, controls: true, progress: true, slideNumber: 'c/t', transition: 'none', backgroundTransition: 'none',
+    keyboard: {39: next, 32: next, 34: next, 78: next, 37: prev, 33: prev, 80: prev}})
+    .then(() => show(Reveal.getCurrentSlide()));
+  Reveal.on('slidechanged', e => show(e.currentSlide, true));
+}
+}
+</script>
+</body>
+</html>

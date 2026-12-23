@@ -1,0 +1,26 @@
+const puppeteer = require('/root/.npm/_npx/d62b6517736c1e35/node_modules/puppeteer');
+(async () => {
+  const [file, out] = process.argv.slice(2);
+  const b = await puppeteer.launch({headless: true, args: ['--no-sandbox']});
+  const p = await b.newPage(); await p.setViewport({width: 1920, height: 1080});
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if ((m.type() === 'error' || m.type() === 'assert') && !/musica|\.ogg/.test(m.text())) errs.push(m.text()); });
+  await p.goto('file://' + file, {waitUntil: 'networkidle0'});
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const go = id => p.evaluate(id => Reveal.slide([...document.querySelectorAll('.slides > section')].findIndex(s => s.id === id)), id);
+  const popP = new Promise(r => b.once('targetcreated', t => r(t.page())));
+  await p.keyboard.press('s');
+  const sv = await popP; await sv.setViewport({width: 1512, height: 945}); await wait(4000);
+  const rt = () => sv.evaluate(() => { const r = document.querySelector('#camper .rt'); return `[${r.className}] ${r.querySelector('b').textContent} · ${r.querySelector('span').textContent} | Tiempo ${document.querySelector('.speaker-controls-time .timer').textContent}`; });
+  console.log('señuelo:', await rt());
+  await wait(5000); console.log('5 s después, en el señuelo:', await rt());
+  await sv.keyboard.press('ArrowRight'); await wait(6000);
+  console.log('tras el glitch →', await p.evaluate(() => Reveal.getCurrentSlide().id), await rt());
+  await go('jefe'); await wait(1500); console.log('salto al jefe (adelantado):', await rt());
+  await p.evaluate(() => { const r = Date.now; Date.now = () => r() + 50 * 60000; });
+  await wait(600); console.log('jefe con +50 min (atrasado):', await rt());
+  await p.evaluate(() => { const r = Date.now; Date.now = () => r() - 9.5 * 60000; });
+  await wait(600); console.log('jefe con +40,5 min (a tiempo):', await rt());
+  await sv.screenshot({path: out + '/sv-ritmo.png'});
+  await go('fuentes'); await wait(800); console.log('fuentes:', await rt());
+  console.log(JSON.stringify({errs})); await b.close();
+})();
